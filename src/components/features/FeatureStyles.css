@@ -80,7 +80,7 @@
 
 /* ── Main Grid (calendar left, holidays right) ── */
 .att-main-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
-.att-main-grid.att-main-grid-2col { grid-template-columns: 1.6fr 1fr; align-items: start; }
+.att-main-grid.att-main-grid-2col { grid-template-columns: 1fr 300px; gap: 2.5rem; align-items: start; }
 
 .att-calendar-card { padding: 1.5rem !important; width: 100%; }
 .att-cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
@@ -91,7 +91,7 @@
     cursor: pointer; border-radius: 6px; font-size: 1.3rem; transition: all 0.15s;
 }
 .att-nav-btn:hover { background: var(--bg-secondary); }
-.att-calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.att-calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
 .att-cal-day-header { font-size: 0.72rem; font-weight: 800; color: var(--text-secondary); padding: 8px 0; text-align: center; letter-spacing: 0.05em; }
 .att-cal-day {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -329,10 +329,10 @@
 .att-holiday-type-tag { font-size: 0.9rem; flex-shrink: 0; }
 
 /* Responsive: stack on smaller screens */
-@media (max-width: 900px) {
+@media (max-width: 1050px) {
     .att-stats-row.att-stats-row-2col { grid-template-columns: 1fr; }
-    .att-main-grid.att-main-grid-2col { grid-template-columns: 1fr; }
-    .att-holidays-card { position: static; }
+    .att-main-grid.att-main-grid-2col { grid-template-columns: 1fr; gap: 2rem; }
+    .att-holidays-card { position: static; max-width: 100%; }
 }
 
 .att-notify-card { padding: 1.5rem !important; }
