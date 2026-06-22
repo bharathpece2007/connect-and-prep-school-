@@ -59,14 +59,30 @@
 .hw-submit-btn.revision-btn:hover { background: #f87171; color: #000; }
 
 /* === ATTENDANCE === */
-.att-stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
-.att-stat { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 1.25rem !important; text-align: center; }
-.att-stat-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary); font-weight: 700; }
-.att-stat-value { font-size: 2rem; font-weight: 900; font-family: 'JetBrains Mono', monospace; color: var(--text-primary); }
-.att-highlight { border-color: #FFC229 !important; }
-.att-main-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
 
-.att-calendar-card { padding: 1.5rem !important; max-width: 680px; margin: 0 auto; width: 100%; }
+/* ── Top Stat Boxes (2-column) ── */
+.att-stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+.att-stats-row.att-stats-row-2col { grid-template-columns: repeat(2, 1fr); }
+.att-stat { display: flex; align-items: center; gap: 14px; padding: 1.25rem 1.5rem !important; position: relative; overflow: hidden; }
+.att-stat-icon-wrap {
+    width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.att-stat-icon-overall { background: rgba(255, 194, 41, 0.12); color: #FFC229; }
+.att-stat-icon-monthly { background: rgba(74, 222, 128, 0.12); color: #4ade80; }
+.att-stat-info { display: flex; flex-direction: column; gap: 2px; }
+.att-stat-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary); font-weight: 700; }
+.att-stat-value { font-size: 1.8rem; font-weight: 900; font-family: 'JetBrains Mono', monospace; color: var(--text-primary); line-height: 1; }
+.att-stat-sub { font-size: 0.72rem; color: var(--text-secondary); font-weight: 600; position: absolute; bottom: 10px; right: 16px; font-family: 'JetBrains Mono', monospace; }
+.att-stat-overall { border-color: rgba(255, 194, 41, 0.25) !important; }
+.att-stat-monthly { border-color: rgba(74, 222, 128, 0.2) !important; }
+.att-highlight { border-color: #FFC229 !important; }
+
+/* ── Main Grid (calendar left, holidays right) ── */
+.att-main-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.att-main-grid.att-main-grid-2col { grid-template-columns: 1.6fr 1fr; align-items: start; }
+
+.att-calendar-card { padding: 1.5rem !important; width: 100%; }
 .att-cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
 .att-cal-header h3 { margin: 0; font-size: 1.25rem; font-weight: 800; }
 .att-nav-btn {
@@ -88,6 +104,17 @@
 .att-dot.present { background: #4ade80; }
 .att-dot.absent { background: #f87171; }
 .att-dot.holiday { background: #3b82f6; }
+.att-dot.today-dot { background: #FFC229; }
+
+/* Today highlight */
+.att-cal-day.today {
+    border: 2px solid #FFC229 !important;
+    box-shadow: 0 0 12px rgba(255, 194, 41, 0.2);
+}
+.att-cal-day.today .att-day-num {
+    color: #FFC229 !important;
+    font-weight: 900;
+}
 
 /* Status Colored Boxes */
 .att-cal-day.absent {
@@ -262,6 +289,52 @@
 }
 .att-legend { display: flex; gap: 1.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.06); }
 .att-legend span { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-secondary); font-weight: 600; }
+
+/* ── Upcoming Holidays Card ── */
+.att-holidays-card {
+    padding: 1.25rem 1.5rem !important;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+.att-holidays-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.att-holidays-header h3 { margin: 0; font-size: 1rem; font-weight: 800; color: var(--text-primary); }
+.att-holidays-icon { color: #f472b6; }
+.att-holidays-list { display: flex; flex-direction: column; gap: 0; }
+.att-holidays-empty { color: var(--text-secondary); font-size: 0.85rem; text-align: center; padding: 2rem 0; }
+.att-holiday-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s;
+}
+.att-holiday-item:last-child { border-bottom: none; }
+.att-holiday-item:hover { background: rgba(255,255,255,0.02); border-radius: 6px; margin: 0 -8px; padding: 12px 8px; }
+.att-holiday-date-badge {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255,255,255,0.08);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.att-holiday-day-num { font-size: 1.05rem; font-weight: 900; color: var(--text-primary); line-height: 1; font-family: 'JetBrains Mono', monospace; }
+.att-holiday-month-abbr { font-size: 0.55rem; font-weight: 800; color: var(--text-secondary); letter-spacing: 0.08em; text-transform: uppercase; }
+.att-holiday-info { flex: 1; min-width: 0; }
+.att-holiday-name {
+    display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-primary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.att-holiday-when { display: block; font-size: 0.7rem; color: var(--text-secondary); font-weight: 600; margin-top: 2px; }
+.att-holiday-type-tag { font-size: 0.9rem; flex-shrink: 0; }
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 900px) {
+    .att-stats-row.att-stats-row-2col { grid-template-columns: 1fr; }
+    .att-main-grid.att-main-grid-2col { grid-template-columns: 1fr; }
+    .att-holidays-card { position: static; }
+}
+
 .att-notify-card { padding: 1.5rem !important; }
 .att-notify-header { display: flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; }
 .att-notify-header h3 { margin: 0; font-size: 1rem; font-weight: 800; }
