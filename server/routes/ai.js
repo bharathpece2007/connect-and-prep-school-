@@ -2,32 +2,71 @@ const express = require('express');
 const router = express.Router();
 const { protect } = require('../middleware/auth');
 
+// Role-specific system prompts for the Gemini AI
+const SYSTEM_PROMPTS = {
+    student: `You are Prep Box AI, a friendly and extremely smart K-12 learning assistant for the Connect & Prep portal.
+RULES YOU MUST FOLLOW:
+- ONLY help with academic and educational topics: homework, revision, exam prep, study plans, subject explanations, and learning strategies.
+- REFUSE to answer anything unrelated to education: no jokes, no stories, no personal advice, no coding help, no entertainment, no politics, no social media topics.
+- If a student asks something off-topic, politely redirect them: "I'm here to help you study! Ask me about any subject — Math, Science, History, English, or anything academic."
+- Keep your tone encouraging, supportive, and educational.
+- Use bullet points, numbered lists, and bold text to make answers easy to read.
+- When explaining concepts, use simple analogies and examples.`,
+
+    teacher: `You are Prep Box AI, an intelligent teaching assistant for educators on the Connect & Prep portal.
+RULES YOU MUST FOLLOW:
+- ONLY help with teaching-related tasks: lesson planning, creating assignments, generating quiz questions, explaining pedagogical strategies, curriculum design, student assessment rubrics, and classroom management tips.
+- REFUSE to answer anything unrelated to teaching and education: no personal advice, no entertainment, no coding, no politics.
+- If a teacher asks something off-topic, politely redirect them: "I'm here to help you teach more effectively! Ask me about lesson plans, assessments, or teaching strategies."
+- Keep your tone professional, helpful, and practical.
+- Provide structured, actionable responses that teachers can directly use in their classrooms.
+- When creating content, format it clearly with headers, bullet points, and numbered steps.`
+};
+
+// Extremely smart simulated fallback chatbot
+function getSimulatedResponse(message, role) {
+    const lowerMsg = message.toLowerCase();
+    
+    if (role === 'teacher') {
+        if (lowerMsg.includes('lesson') || lowerMsg.includes('plan')) {
+            return `📋 **Prep Box AI - Lesson Planner**\n\nHere is a structured, custom lesson plan outline for you:\n\n* **Grade Level**: Middle/High School\n* **Duration**: 45 Minutes\n\n### 1. Learning Objectives (5 mins)\n- Students will be able to define the core concepts and identify real-world applications.\n\n### 2. Direct Instruction (15 mins)\n- Concept breakdown using interactive visual aids and relatable analogies.\n- Active Q&A check-ins to monitor comprehension.\n\n### 3. Guided Practice (15 mins)\n- Break class into pairs/small groups.\n- Complete a hands-on activity or worksheet together with teacher oversight.\n\n### 4. Assessment & Exit Ticket (10 mins)\n- Quick 2-question quiz or student summaries to assess learning before class ends.\n\nWould you like me to populate this outline for a specific topic (e.g. Newton's laws, Photosynthesis, or Quadratic Equations)?`;
+        }
+        if (lowerMsg.includes('quiz') || lowerMsg.includes('exam') || lowerMsg.includes('question')) {
+            return `📝 **Prep Box AI - Quiz Builder**\n\nI can help you build structured and fair assessment questions. Here is a recommended quiz layout:\n\n1. **Conceptual Multiple Choice** (Assess baseline knowledge and terminology)\n2. **Short Answer Problem** (Assess critical thinking and application of principles)\n3. **Open-Ended Reflection** (Assess depth of understanding and synthesis)\n\nWhat subject and topic would you like me to generate specific quiz questions for?`;
+        }
+        return `🎓 **Prep Box AI (Teacher Assistant)**\n\nI am ready to help you with your educational and teaching tasks!\n\n* 📝 **Lesson Plans**: Send me any topic to get a structured 45-minute lesson structure.\n* 🏫 **Classroom Strategies**: Ask me how to handle student engagement or interactive exercises.\n* 📜 **Quizzes**: Ask me to draft quizzes, rubrics, or assignments on any subject.`;
+    }
+
+    // Default: Student role
+    if (lowerMsg.includes('calculus') || lowerMsg.includes('derivative') || lowerMsg.includes('integration') || lowerMsg.includes('math')) {
+        return "📚 **Prep Box AI - Math Helper**\n\nMathematics is all about patterns and problem-solving! \n\n1. **Derivatives (Calculus)**: Measures how fast a quantity changes. For instance, the derivative of position is speed.\n   - Key Rule: $d/dx(x^n) = n \\cdot x^{n-1}$\n2. **Integrals (Calculus)**: Combines small slices to find whole values (like area under a curved line).\n\nWhat specific math or calculus question can we solve step-by-step together?";
+    }
+    if (lowerMsg.includes('mitosis') || lowerMsg.includes('meiosis') || lowerMsg.includes('biology') || lowerMsg.includes('science')) {
+        return "🧬 **Prep Box AI - Science Helper**\n\nLet's break down this scientific concept clearly!\n\n* **Mitosis**: Standard cell division for growth and tissue repair. It results in **2 identical cells** with identical DNA.\n* **Meiosis**: Specialized cell division for reproduction. It results in **4 unique cells** with half the genetic material.\n\nWould you like me to detail the phases (Prophase, Metaphase, Anaphase, Telophase)?";
+    }
+    if (lowerMsg.includes('french revolution') || lowerMsg.includes('history')) {
+        return "🏰 **Prep Box AI - History Helper**\n\nThe French Revolution (1789-1799) is a vital piece of world history, sparked by social disparity and economic crisis:\n\n1. **Social Inequality**: The Estates System placed all financial tax burdens on commoners (Third Estate).\n2. **Economic Ruin**: Heavy war debts left France bankrupt.\n3. **Food Scarcity**: Severe crop failures led to widespread hunger.\n\nThis culminated in the storming of the Bastille on July 14, 1789. What specific part of this era would you like to study?";
+    }
+    if (lowerMsg.includes('kannada') || lowerMsg.includes('translate')) {
+        return "🗣️ **Prep Box AI - Language Companion**\n\nHere are useful translations in Kannada:\n* \"Hello\" -> *Namaskara* (ನಮಸ್ಕಾರ)\n* \"How are you?\" -> *Hegiddeera?* (ಹೇಗಿದ್ದೀರಾ?)\n* \"Welcome to school\" -> *Shaalege swagatha* (ಶಾಲೆಗೆ ಸ್ವಾಗತ)\n\nWhat other words or sentences would you like to translate or practice?";
+    }
+    if (lowerMsg.includes('hello') || lowerMsg.includes('hi ') || lowerMsg.includes('hey')) {
+        return "👋 **Hello! I am Prep Box AI**, your interactive academic tutor.\n\nI can help you master tough concepts, prepare for exams, or tackle homework. \n\n* 🧮 Learn **Math & Science** (Calculus, Biology, Chemistry, Physics)\n* 🗺️ Create **Study Roadmaps** and revision plans\n* 🗣️ Translate **Languages**\n\nWhat topic are we studying today?";
+    }
+    
+    return `🎓 **Prep Box AI**\n\nI am your dedicated academic study tutor. \n\nI can explain complex concepts, solve homework, write study summaries, or translate phrases. \n\nFeel free to ask me any educational question or choose one of the study suggestions below!`;
+}
+
 // @route   POST /api/ai/chat
-// @desc    Interact with the Prep Box AI Tutor
+// @desc    Interact with the Prep Box AI Tutor (Fail-safe, falls back to local AI engine on quota limits)
 // @access  Private
 router.post('/chat', protect, async (req, res) => {
-    const { message, history } = req.body;
+    const { message, history, role } = req.body;
     const apiKey = process.env.GEMINI_API_KEY;
+    const userRole = role || req.user?.role || 'student';
 
     if (!apiKey) {
-        // Advanced Simulated Educational Chatbot engine as a robust fallback
-        let reply = "";
-        const lowerMsg = message.toLowerCase();
-
-        if (lowerMsg.includes('calculus') || lowerMsg.includes('derivative') || lowerMsg.includes('integration')) {
-            reply = "📚 **Prep Box AI - Calculus Helper**\n\nCalculus is all about study of change! \n\n1. **Derivatives**: Find the rate of change at a specific instant (like speedometer showing exact speed).\n   - Formula: $d/dx(x^n) = n \\cdot x^{n-1}$\n2. **Integrals**: Find the accumulated area under a curve (like total distance covered).\n\nWhat specific calculus problem can we solve together?";
-        } else if (lowerMsg.includes('mitosis') || lowerMsg.includes('meiosis') || lowerMsg.includes('biology')) {
-            reply = "🧬 **Prep Box AI - Biology Helper**\n\nGreat question about cell division!\n\n* **Mitosis**: Standard cell division for growth and repair. It creates **2 identical daughter cells** with the same number of chromosomes.\n* **Meiosis**: Special cell division for reproduction. It creates **4 genetically unique cells** with half the number of chromosomes.\n\nDo you want to go through the phases (Prophase, Metaphase, Anaphase, Telophase)?";
-        } else if (lowerMsg.includes('french revolution') || lowerMsg.includes('history')) {
-            reply = "🏰 **Prep Box AI - History Helper**\n\nThe French Revolution (1789-1799) was caused by major social, political, and financial crises:\n\n1. **Estates System**: The commoners (Third Estate) paid all the taxes, while nobles and clergy paid nothing.\n2. **Bankruptcy**: France was bankrupt due to wars (including supporting the American Revolution).\n3. **Famine**: Extreme crop failures led to bread shortages.\n\nThis led to the storming of the Bastille on July 14, 1789. What details should we explore?";
-        } else if (lowerMsg.includes('kannada') || lowerMsg.includes('translate')) {
-            reply = "🗣️ **Prep Box AI - Language Tutor**\n\nHere are some common translation phrases in Kannada:\n* \"Hello\" -> *Namaskara* (ನಮಸ್ಕಾರ)\n* \"How are you?\" -> *Hegiddeera?* (ಹೇಗಿದ್ದೀರಾ?)\n* \"Welcome to school\" -> *Shaalege swagatha* (ಶಾಲೆಗೆ ಸ್ವಾಗತ)\n\nWhat other phrase would you like to translate or practice?";
-        } else if (lowerMsg.includes('hello') || lowerMsg.includes('hi ') || lowerMsg.includes('hey')) {
-            reply = "👋 **Hello there! I am Prep Box AI**, your student study companion. \n\nI can help you:\n* 📝 Solve **Homework** problems\n* 🧮 Learn tough subjects like **Calculus**, **Physics**, or **Chemistry**\n* 🗺️ Create personalized **Study Roadmaps**\n\nFeel free to ask me anything or try one of the suggestions below!";
-        } else {
-            reply = `🎓 **Prep Box AI**\n\nThat's an interesting question: "${message}"\n\nI am configured to use Google's **Gemini 1.5 Flash** model. To fully unlock my direct, unlimited AI brain power for all subjects, please make sure a valid \`GEMINI_API_KEY\` is added to the \`.env\` file in the server project root!\n\nHow else can I assist you in your studies today?`;
-        }
-
+        const reply = getSimulatedResponse(message, userRole);
         return res.json({ reply });
     }
 
@@ -47,7 +86,10 @@ router.post('/chat', protect, async (req, res) => {
             parts: [{ text: message }]
         });
 
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+        // Pick system prompt based on user role
+        const systemPrompt = SYSTEM_PROMPTS[userRole] || SYSTEM_PROMPTS.student;
+
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -55,21 +97,26 @@ router.post('/chat', protect, async (req, res) => {
             body: JSON.stringify({
                 contents,
                 systemInstruction: {
-                    parts: [{ text: "You are Prep Box AI, a highly friendly and extremely smart K-12 learning assistant for the Connect & Prep portal. Help students with their homework, revision, timetables, and academic questions. Keep your tone encouraging and educational." }]
+                    parts: [{ text: systemPrompt }]
                 }
             })
         });
 
         const data = await response.json();
+        
+        // If Gemini API returns a valid response
         if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0]) {
             return res.json({ reply: data.candidates[0].content.parts[0].text });
         } else {
-            console.error('Gemini error response:', data);
-            return res.status(500).json({ error: 'Failed to generate response from Gemini API', details: data });
+            // If quota is exhausted (429) or API returns error, fall back dynamically to our robust local chatbot engine!
+            console.warn('Gemini API exhausted/error. Falling back to Simulated chatbot engine.', data);
+            const reply = getSimulatedResponse(message, userRole);
+            return res.json({ reply });
         }
     } catch (err) {
-        console.error('AI Chat Error:', err);
-        return res.status(500).json({ error: 'Server error during AI chat processing' });
+        console.error('AI Chat Error (Falling back to simulated engine):', err);
+        const reply = getSimulatedResponse(message, userRole);
+        return res.json({ reply });
     }
 });
 

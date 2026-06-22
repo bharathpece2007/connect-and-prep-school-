@@ -1,9 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Send, Bot, User, Sparkles, AlertCircle } from 'lucide-react';
 import { aiAPI } from '../../services/api';
+import { useAuth } from '../../context/useAuth';
 import './FeatureStyles.css';
 
 const PrepBox = () => {
+    const { user } = useAuth();
     const [messages, setMessages] = useState([
         {
             id: 'welcome',
@@ -49,7 +51,7 @@ const PrepBox = () => {
                 .filter(m => m.id !== 'welcome')
                 .map(m => ({ sender: m.sender, text: m.text }));
 
-            const response = await aiAPI.chat(query, historyToSend);
+            const response = await aiAPI.chat(query, historyToSend, user?.role || 'student');
 
             // 2. Append AI Response
             const aiMsg = {

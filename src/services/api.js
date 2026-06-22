@@ -183,11 +183,12 @@ export const alumniAPI = {
 
 // AI Chat API (Talks directly to the Express backend on port 5001)
 export const aiAPI = {
-    chat: (message, history) => apiRequest('/ai/chat', {
+    chat: (message, history, role) => apiRequest('/ai/chat', {
         method: 'POST',
-        body: JSON.stringify({ message, history }),
+        body: JSON.stringify({ message, history, role }),
     }),
 };
+
 
 
 // Chats API
