@@ -1,3 +1,25 @@
-node_modules
-.DS_Store
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment
 .env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+desktop.ini
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Misc junk
+tatus*
+next-app/
+fix_login.cjs
+resolve_conflicts.*
