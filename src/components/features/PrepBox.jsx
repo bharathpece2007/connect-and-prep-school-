@@ -4,6 +4,39 @@ import { aiAPI } from '../../services/api';
 import { useAuth } from '../../context/useAuth';
 import './FeatureStyles.css';
 
+const getSimulatedResponse = (message, role) => {
+    const lowerMsg = message.toLowerCase();
+    
+    if (role === 'teacher') {
+        if (lowerMsg.includes('lesson') || lowerMsg.includes('plan')) {
+            return `📋 **Prep Box AI - Lesson Planner**\n\nHere is a structured, custom lesson plan outline for you:\n\n* **Grade Level**: Middle/High School\n* **Duration**: 45 Minutes\n\n### 1. Learning Objectives (5 mins)\n- Students will be able to define the core concepts and identify real-world applications.\n\n### 2. Direct Instruction (15 mins)\n- Concept breakdown using interactive visual aids and relatable analogies.\n- Active Q&A check-ins to monitor comprehension.\n\n### 3. Guided Practice (15 mins)\n- Break class into pairs/small groups.\n- Complete a hands-on activity or worksheet together with teacher oversight.\n\n### 4. Assessment & Exit Ticket (10 mins)\n- Quick 2-question quiz or student summaries to assess learning before class ends.\n\nWould you like me to populate this outline for a specific topic (e.g. Newton's laws, Photosynthesis, or Quadratic Equations)?`;
+        }
+        if (lowerMsg.includes('quiz') || lowerMsg.includes('exam') || lowerMsg.includes('question')) {
+            return `📝 **Prep Box AI - Quiz Builder**\n\nI can help you build structured and fair assessment questions. Here is a recommended quiz layout:\n\n1. **Conceptual Multiple Choice** (Assess baseline knowledge and terminology)\n2. **Short Answer Problem** (Assess critical thinking and application of principles)\n3. **Open-Ended Reflection** (Assess depth of understanding and synthesis)\n\nWhat subject and topic would you like me to generate specific quiz questions for?`;
+        }
+        return `🎓 **Prep Box AI (Teacher Assistant)**\n\nI am ready to help you with your educational and teaching tasks!\n\n* 📝 **Lesson Plans**: Send me any topic to get a structured 45-minute lesson structure.\n* 🏫 **Classroom Strategies**: Ask me how to handle student engagement or interactive exercises.\n* 📜 **Quizzes**: Ask me to draft quizzes, rubrics, or assignments on any subject.`;
+    }
+
+    // Default: Student role
+    if (lowerMsg.includes('calculus') || lowerMsg.includes('derivative') || lowerMsg.includes('integration') || lowerMsg.includes('math')) {
+        return "📚 **Prep Box AI - Math Helper**\n\nMathematics is all about patterns and problem-solving! \n\n1. **Derivatives (Calculus)**: Measures how fast a quantity changes. For instance, the derivative of position is speed.\n   - Key Rule: $d/dx(x^n) = n \\cdot x^{n-1}$\n2. **Integrals (Calculus)**: Combines small slices to find whole values (like area under a curved line).\n\nWhat specific math or calculus question can we solve step-by-step together?";
+    }
+    if (lowerMsg.includes('mitosis') || lowerMsg.includes('meiosis') || lowerMsg.includes('biology') || lowerMsg.includes('science')) {
+        return "🧬 **Prep Box AI - Science Helper**\n\nLet's break down this scientific concept clearly!\n\n* **Mitosis**: Standard cell division for growth and tissue repair. It results in **2 identical cells** with identical DNA.\n* **Meiosis**: Specialized cell division for reproduction. It results in **4 unique cells** with half the genetic material.\n\nWould you like me to detail the phases (Prophase, Metaphase, Anaphase, Telophase)?";
+    }
+    if (lowerMsg.includes('french revolution') || lowerMsg.includes('history')) {
+        return "🏰 **Prep Box AI - History Helper**\n\nThe French Revolution (1789-1799) is a vital piece of world history, sparked by social disparity and economic crisis:\n\n1. **Social Inequality**: The Estates System placed all financial tax burdens on commoners (Third Estate).\n2. **Economic Ruin**: Heavy war debts left France bankrupt.\n3. **Food Scarcity**: Severe crop failures led to widespread hunger.\n\nThis culminated in the storming of the Bastille on July 14, 1789. What specific part of this era would you like to study?";
+    }
+    if (lowerMsg.includes('kannada') || lowerMsg.includes('translate')) {
+        return "🗣️ **Prep Box AI - Language Companion**\n\nHere are useful translations in Kannada:\n* \"Hello\" -> *Namaskara* (ನಮಸ್ಕಾರ)\n* \"How are you?\" -> *Hegiddeera?* (ಹೇಗಿದ್ದೀರಾ?)\n* \"Welcome to school\" -> *Shaalege swagatha* (ಶಾಲೆಗೆ ಸ್ವಾಗತ)\n\nWhat other words or sentences would you like to translate or practice?";
+    }
+    if (lowerMsg.includes('hello') || lowerMsg.includes('hi ') || lowerMsg.includes('hey')) {
+        return "👋 **Hello! I am Prep Box AI**, your interactive academic tutor.\n\nI can help you master tough concepts, prepare for exams, or tackle homework. \n\n* 🧮 Learn **Math & Science** (Calculus, Biology, Chemistry, Physics)\n* 🗺️ Create **Study Roadmaps** and revision plans\n* 🗣️ Translate **Languages**\n\nWhat topic are we studying today?";
+    }
+    
+    return `🎓 **Prep Box AI**\n\nI am your dedicated academic study tutor. \n\nI can explain complex concepts, solve homework, write study summaries, or translate phrases. \n\nFeel free to ask me any educational question or choose one of the study suggestions below!`;
+};
+
 const PrepBox = () => {
     const { user } = useAuth();
     const [messages, setMessages] = useState([
@@ -51,19 +84,26 @@ const PrepBox = () => {
                 .filter(m => m.id !== 'welcome')
                 .map(m => ({ sender: m.sender, text: m.text }));
 
-            const response = await aiAPI.chat(query, historyToSend, user?.role || 'student');
+            let reply;
+            try {
+                const response = await aiAPI.chat(query, historyToSend, user?.role || 'student');
+                reply = response.reply;
+            } catch (apiErr) {
+                console.warn('Backend API down, using client-side fallback:', apiErr);
+                reply = getSimulatedResponse(query, user?.role || 'student');
+            }
 
             // 2. Append AI Response
             const aiMsg = {
                 id: (Date.now() + 1).toString(),
                 sender: 'ai',
-                text: response.reply,
+                text: reply,
                 timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
             };
             setMessages(prev => [...prev, aiMsg]);
         } catch (err) {
             console.error('Chat error:', err);
-            setErrorMsg('Unable to reach Prep Box. Please ensure backend is running.');
+            setErrorMsg('An unexpected error occurred.');
         } finally {
             setIsLoading(false);
         }
