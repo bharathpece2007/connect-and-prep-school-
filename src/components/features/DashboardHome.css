@@ -478,8 +478,9 @@
 
 .brutal-accent-square {
     position: absolute;
-    background: rgba(255, 214, 0, 0.015);
-    border: 1.5px solid rgba(255, 214, 0, 0.05);
+    background: rgba(255, 214, 0, 0.025);
+    border: 1.5px solid rgba(255, 214, 0, 0.22);
+    box-shadow: 0 0 20px rgba(255, 214, 0, 0.04);
     transform: rotate(45deg);
     pointer-events: none;
     z-index: 0;
@@ -487,45 +488,100 @@
 
 /* Positionings for Student view */
 .pos-student-1 {
-    top: 10%;
-    right: -40px;
-    width: 180px;
-    height: 180px;
+    top: 6%;
+    right: -50px;
+    width: 200px;
+    height: 200px;
 }
 
 .pos-student-2 {
-    bottom: 5%;
-    left: -60px;
-    width: 220px;
-    height: 220px;
+    top: 42%;
+    left: -70px;
+    width: 240px;
+    height: 240px;
+}
+
+.pos-student-3 {
+    bottom: -60px;
+    right: 12%;
+    width: 180px;
+    height: 180px;
 }
 
 /* Positionings for Teacher view */
 .pos-teacher-1 {
     top: 8%;
-    right: -30px;
-    width: 160px;
-    height: 160px;
+    right: -40px;
+    width: 190px;
+    height: 190px;
 }
 
 .pos-teacher-2 {
-    bottom: 10%;
+    bottom: -40px;
     left: -50px;
-    width: 200px;
-    height: 200px;
+    width: 220px;
+    height: 220px;
 }
 
 /* Positionings for Parent view */
 .pos-parent-1 {
     top: 5%;
-    right: -20px;
-    width: 150px;
-    height: 150px;
+    right: -30px;
+    width: 170px;
+    height: 170px;
 }
 
 .pos-parent-2 {
-    bottom: 8%;
+    bottom: -30px;
     left: -40px;
-    width: 190px;
-    height: 190px;
+    width: 200px;
+    height: 200px;
+}
+
+/* ── Minimal Live Pulse Badge & Card Corner Crosshairs ── */
+.dh-live-pulse-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: #111116;
+    border: 1.5px solid rgba(255, 214, 0, 0.25);
+    box-shadow: 2px 2px 0px #000000;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #FFD600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FFD600;
+    box-shadow: 0 0 8px #FFD600;
+    animation: pulseGlow 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    50% { transform: scale(1.3); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+/* Subtle corner crosshairs (+) on dashboard stat cards */
+.dh-stat-card {
+    position: relative;
+}
+
+.dh-stat-card::after {
+    content: '+';
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(255, 214, 0, 0.4);
+    pointer-events: none;
 }

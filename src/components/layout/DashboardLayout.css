@@ -147,9 +147,10 @@
 }
 
 .nav-divider {
-    height: 1px;
-    background: rgba(255, 255, 255, 0.06);
-    margin: var(--space-sm) var(--space-md);
+    height: 0;
+    border-top: 1.5px dashed rgba(255, 255, 255, 0.18);
+    margin: var(--space-md) var(--space-md);
+    background: transparent;
 }
 
 /* ── MAIN CONTENT ── */

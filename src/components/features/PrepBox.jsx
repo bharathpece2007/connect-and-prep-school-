@@ -30,7 +30,7 @@ const getSimulatedResponse = (message, role) => {
     if (lowerMsg.includes('kannada') || lowerMsg.includes('translate')) {
         return "🗣️ **Prep Box AI - Language Companion**\n\nHere are useful translations in Kannada:\n* \"Hello\" -> *Namaskara* (ನಮಸ್ಕಾರ)\n* \"How are you?\" -> *Hegiddeera?* (ಹೇಗಿದ್ದೀರಾ?)\n* \"Welcome to school\" -> *Shaalege swagatha* (ಶಾಲೆಗೆ ಸ್ವಾಗತ)\n\nWhat other words or sentences would you like to translate or practice?";
     }
-    if (lowerMsg.includes('hello') || lowerMsg.includes('hi ') || lowerMsg.includes('hey')) {
+    if (lowerMsg.includes('hello') || lowerMsg === 'hi' || lowerMsg.startsWith('hi ') || lowerMsg.includes('hey')) {
         return "👋 **Hello! I am Prep Box AI**, your interactive academic tutor.\n\nI can help you master tough concepts, prepare for exams, or tackle homework. \n\n* 🧮 Learn **Math & Science** (Calculus, Biology, Chemistry, Physics)\n* 🗺️ Create **Study Roadmaps** and revision plans\n* 🗣️ Translate **Languages**\n\nWhat topic are we studying today?";
     }
     
@@ -85,11 +85,53 @@ const PrepBox = () => {
                 .map(m => ({ sender: m.sender, text: m.text }));
 
             let reply;
+            const apiKey = import.meta.env.VITE_GEMINI_API_KEY || 'AIzaSyCArRqkdK21av89mZc-Z5kBclKEydOG5i4';
+            
             try {
-                const response = await aiAPI.chat(query, historyToSend, user?.role || 'student');
-                reply = response.reply;
+                // Build content history in Google Gemini role format (user vs model)
+                const contents = [
+                    ...historyToSend.map(m => ({
+                        role: m.sender === 'user' ? 'user' : 'model',
+                        parts: [{ text: m.text }]
+                    })),
+                    {
+                        role: 'user',
+                        parts: [{ text: query }]
+                    }
+                ];
+
+                const rolePrompt = user?.role === 'teacher'
+                    ? "You are Prep Box AI, a professional educational lesson builder and teacher assistant. Help draft lesson plans, worksheets, quizzes, or classroom advice. Keep explanations clean, encouraging, and clear."
+                    : "You are Prep Box AI, a friendly, encouraging academic study tutor. Help the student understand complex topics step-by-step. Solve equations, explain biology/physics/chemistry concepts, translate phrases, or give study roadmaps. Keep formatting clean and readable using standard markdown.";
+
+                const response = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            contents: contents,
+                            systemInstruction: {
+                                parts: [{ text: rolePrompt }]
+                            },
+                            generationConfig: {
+                                temperature: 0.7,
+                                maxOutputTokens: 1500
+                            }
+                        })
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error('Google Gemini API request failed');
+                }
+
+                const data = await response.json();
+                reply = data.candidates?.[0]?.content?.parts?.[0]?.text || getSimulatedResponse(query, user?.role || 'student');
             } catch (apiErr) {
-                console.warn('Backend API down, using client-side fallback:', apiErr);
+                console.warn('Google Gemini direct API failed, using client-side fallback:', apiErr);
                 reply = getSimulatedResponse(query, user?.role || 'student');
             }
 

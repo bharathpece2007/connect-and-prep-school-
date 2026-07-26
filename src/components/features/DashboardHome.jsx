@@ -82,7 +82,13 @@ const DashboardHome = () => {
                         }
                     </p>
                 </div>
-                <div className="dh-welcome-right">
+                <div className="dh-welcome-right" style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                    <div className="dh-live-pulse-badge">
+                        <span className="pulse-dot" />
+                        <span>
+                            {isTeacher ? '3 BATCHES ACTIVE' : parentView ? 'ACADEMIC FEED LIVE' : '12-DAY STREAK ACTIVE'}
+                        </span>
+                    </div>
                     <div className="dh-date-badge">
                         <Calendar size={14} />
                         <span>{dateString}</span>
@@ -97,6 +103,7 @@ const DashboardHome = () => {
                 <>
                     <div className="brutal-accent-square pos-student-1" />
                     <div className="brutal-accent-square pos-student-2" />
+                    <div className="brutal-accent-square pos-student-3" />
                     {/* Student Stats Row */}
                     <div className="dh-stats-row">
                         <div className="dh-stat-card animate-enter delay-100">

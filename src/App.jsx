@@ -47,6 +47,7 @@ function App() {
                         <Route path="notices" element={<NoticeBoard />} />
                         <Route path="help-care" element={<HelpCareBox />} />
                         <Route path="prep-box" element={<PrepBox />} />
+                        <Route path=":tabId" element={null} />
                     </Route>
                 </Routes>
             </BrowserRouter>

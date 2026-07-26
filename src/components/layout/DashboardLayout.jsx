@@ -3,15 +3,17 @@ import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
 import { useTheme } from '../../context/ThemeContext';
 import { mockBackend } from '../../services/mockBackend';
-import {
-    LogOut, Layout, GraduationCap, Calendar,
-    Clock, Bell, Sun, Moon, MessageSquare, FileText,
-    BookOpenCheck, BarChart2, Megaphone, Heart, User, Bot,
-    ChevronDown
-} from 'lucide-react';
+import * as LucideIcons from 'lucide-react';
+import { ChevronDown, LogOut } from 'lucide-react';
+import { ROLE_BLUEPRINTS } from '../../config/rolesConfig';
+import * as Placeholders from '../features/RolePlaceholderComponents';
 import cpLogo from '../../assets/cp-logo.png';
-import cpLogoEmblem from '../../assets/cp-logo-emblem.png';
 import './DashboardLayout.css';
+
+// Map of standard routes configured in App.jsx.
+// If a tab ID is in this list, it renders the App.jsx subroute via <Outlet />.
+// Otherwise, it automatically renders the dynamic placeholder component.
+const REGISTERED_ROUTES = ['homework', 'attendance', 'timetable', 'doubts', 'report-card', 'notices', 'help-care', 'prep-box'];
 
 const DashboardLayout = () => {
     const { user, logout } = useAuth();
@@ -25,40 +27,39 @@ const DashboardLayout = () => {
         navigate('/login');
     };
 
-    const isTeacher = user?.role === 'teacher';
+    const userRole = user?.role || 'student';
+    const activeBlueprint = ROLE_BLUEPRINTS[userRole] || ROLE_BLUEPRINTS.student;
 
-    const navItems = isTeacher ? [
-        { label: 'Teacher Dashboard', icon: <Layout size={20} />, path: '/dashboard' },
-        { label: 'Assignment Manager', icon: <BookOpenCheck size={20} />, path: '/dashboard/homework' },
-        { label: 'Attendance Tracker', icon: <Calendar size={20} />, path: '/dashboard/attendance' },
-        { label: 'Class Scheduler', icon: <Clock size={20} />, path: '/dashboard/timetable' },
-        { type: 'divider' },
-        { label: 'AI Lesson Builder', icon: <Bot size={20} />, path: '/dashboard/prep-box' },
-        { label: 'Doubt Resolution Center', icon: <MessageSquare size={20} />, path: '/dashboard/doubts' },
-        { label: 'Gradebook & Analytics', icon: <BarChart2 size={20} />, path: '/dashboard/report-card' },
-        { label: 'Announcement Broadcaster', icon: <Megaphone size={20} />, path: '/dashboard/notices' },
-        { label: 'Student Wellness Monitor', icon: <Heart size={20} />, path: '/dashboard/help-care' },
-    ] : [
-        { label: 'Dashboard', icon: <Layout size={20} />, path: '/dashboard' },
-        { label: 'Homework Hub', icon: <BookOpenCheck size={20} />, path: '/dashboard/homework' },
-        { label: 'Attendance List', icon: <Calendar size={20} />, path: '/dashboard/attendance' },
-        { label: 'Timetable', icon: <Clock size={20} />, path: '/dashboard/timetable' },
-        { type: 'divider' },
-        { label: 'Prep Box AI', icon: <Bot size={20} />, path: '/dashboard/prep-box' },
-        { label: 'Doubt Solving', icon: <MessageSquare size={20} />, path: '/dashboard/doubts' },
-        { label: 'Report Card', icon: <BarChart2 size={20} />, path: '/dashboard/report-card' },
-        { label: 'Notice Board', icon: <Megaphone size={20} />, path: '/dashboard/notices' },
-        { label: 'Help & Care Box', icon: <Heart size={20} />, path: '/dashboard/help-care' },
-    ];
+    // Helper to get active tab path
+    const getTabPath = (tabId) => {
+        return tabId === 'overview' ? '/dashboard' : `/dashboard/${tabId}`;
+    };
 
-    const currentLabel = navItems
-        .filter(i => i.path)
-        .slice()
-        .sort((a, b) => b.path.length - a.path.length)
-        .find(i => location.pathname.startsWith(i.path))?.label || 'Dashboard';
+    // Helper to extract current active tab from pathname
+    const getCurrentTab = () => {
+        if (location.pathname === '/dashboard' || location.pathname === '/dashboard/') {
+            return activeBlueprint.find(tab => tab.id === 'overview');
+        }
+        return activeBlueprint.find(tab => tab.id && location.pathname.endsWith(tab.id));
+    };
+
+    const currentTab = getCurrentTab();
+    const currentLabel = currentTab?.label || 'Dashboard';
 
     const notifications = mockBackend.notifications || [];
     const unreadCount = notifications.filter(n => !n.read).length;
+
+    // Helper to render Lucide icons by string name dynamically
+    const getIconComponent = (iconName) => {
+        const IconComponent = LucideIcons[iconName];
+        return IconComponent ? <IconComponent size={20} /> : <LucideIcons.HelpCircle size={20} />;
+    };
+
+    // Resolve the placeholder component if the current tab is not a registered route
+    const isRegistered = currentTab ? REGISTERED_ROUTES.includes(currentTab.id) : false;
+    const DynamicPlaceholder = (currentTab && !isRegistered && currentTab.id !== 'overview') 
+        ? Placeholders[currentTab.component] 
+        : null;
 
     return (
         <div className="dashboard-container">
@@ -69,20 +70,23 @@ const DashboardLayout = () => {
                     </div>
                 </div>
                 <nav className="sidebar-nav">
-                    {navItems.map((item, idx) => (
-                        item.type === 'divider' ? (
-                            <div key={`divider-${idx}`} className="nav-divider" />
-                        ) : (
+                    {activeBlueprint.map((item, idx) => {
+                        if (item.type === 'divider') {
+                            return <div key={`divider-${idx}`} className="nav-divider" />;
+                        }
+                        const targetPath = getTabPath(item.id);
+                        const isActive = location.pathname === targetPath;
+                        return (
                             <div
-                                key={item.path}
-                                className={`nav-item ${location.pathname === item.path ? 'active' : ''}`}
-                                onClick={() => navigate(item.path)}
+                                key={item.id}
+                                className={`nav-item ${isActive ? 'active' : ''}`}
+                                onClick={() => navigate(targetPath)}
                             >
-                                <div className="icon-container">{item.icon}</div>
+                                <div className="icon-container">{getIconComponent(item.icon)}</div>
                                 <span className="sidebar-text">{item.label}</span>
                             </div>
-                        )
-                    ))}
+                        );
+                    })}
                 </nav>
             </aside>
 
@@ -95,12 +99,12 @@ const DashboardLayout = () => {
                             onClick={toggleTheme}
                             title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                         >
-                            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+                            {theme === 'dark' ? <LucideIcons.Sun size={20} /> : <LucideIcons.Moon size={20} />}
                         </button>
 
                         <div className="notif-wrapper">
                             <button className="header-icon-btn" onClick={() => setNotifOpen(!notifOpen)}>
-                                <Bell size={20} />
+                                <LucideIcons.Bell size={20} />
                                 {unreadCount > 0 && <span className="notif-badge">{unreadCount}</span>}
                             </button>
                             {notifOpen && (
@@ -114,7 +118,7 @@ const DashboardLayout = () => {
                                             {notifications.map(n => (
                                                 <div key={n.id} className={`notif-item ${n.read ? 'read' : 'unread'}`}>
                                                     <div className="notif-icon-wrap">
-                                                        <Bell size={14} />
+                                                        <LucideIcons.Bell size={14} />
                                                     </div>
                                                     <div className="notif-body">
                                                         <strong>{n.title}</strong>
@@ -136,8 +140,12 @@ const DashboardLayout = () => {
                         </div>
                     </div>
                 </header>
-                <div className="content-area">
-                    <Outlet />
+                <div className="content-area" style={{ position: 'relative' }}>
+                    {DynamicPlaceholder ? (
+                        <DynamicPlaceholder />
+                    ) : (
+                        <Outlet />
+                    )}
                 </div>
             </main>
         </div>
