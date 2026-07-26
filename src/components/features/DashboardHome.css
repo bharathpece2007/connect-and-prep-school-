@@ -180,11 +180,11 @@
 .dh-roadmap-btn {
     padding: var(--space-xs) var(--space-lg);
     background: var(--color-primary);
-    color: oklch(97% 0.005 80);
+    color: #000000;
     border: none;
     border-radius: var(--radius-full);
     font-size: var(--text-sm);
-    font-weight: 600;
+    font-weight: 800;
     cursor: pointer;
     transition: all 0.2s var(--ease-out-quart);
     white-space: nowrap;

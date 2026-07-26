@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Folder } from 'lucide-react';
 import { BookOpen, Clock, Users, CheckCircle, AlertCircle, Calendar, MessageSquare, Wallet, FileText, Plus, Search, Filter, ArrowUpRight, Award, ShieldCheck } from 'lucide-react';
 
 // Common Card wrapper for placeholder styling
@@ -53,6 +54,7 @@ export const StudentCourses = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px' }}>
         {courses.map(course => (
           <div key={course.id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <Folder size={16} className="subject-folder-icon" style={{ marginRight: '4px' }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', fontWeight: '800', background: course.color, color: '#000', padding: '3px 8px', borderRadius: '2px' }}>
                 {course.code}
@@ -150,6 +152,7 @@ export const TeacherClasses = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px' }}>
         {classes.map(c => (
           <div key={c.id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <Folder size={16} className="subject-folder-icon" style={{ marginRight: '4px' }} />
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', fontWeight: '800', background: '#FFD600', color: '#000', padding: '3px 8px', width: 'fit-content' }}>
               {c.subject}
             </span>

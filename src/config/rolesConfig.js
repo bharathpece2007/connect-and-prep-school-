@@ -69,6 +69,12 @@ export const ROLE_BLUEPRINTS = {
       component: 'StudentAnnouncements' 
     },
     { 
+      id: 'notes', 
+      label: 'Notes', 
+      icon: 'StickyNote', 
+      component: 'Notes'  
+    },
+    { 
       id: 'help-care', 
       label: 'Help & Care Box', 
       icon: 'Heart', 

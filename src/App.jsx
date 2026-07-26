@@ -15,7 +15,7 @@ import LandingPage from './components/layout/LandingPage'
 
 import LoginPage from './components/auth/LoginPage'
 
-import './App.css'
+import Notes from './components/features/Notes';
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -47,6 +47,7 @@ function App() {
                         <Route path="notices" element={<NoticeBoard />} />
                         <Route path="help-care" element={<HelpCareBox />} />
                         <Route path="prep-box" element={<PrepBox />} />
+                        <Route path="notes" element={<Notes />} />
                         <Route path=":tabId" element={null} />
                     </Route>
                 </Routes>

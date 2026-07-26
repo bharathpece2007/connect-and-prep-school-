@@ -204,11 +204,11 @@
     gap: var(--space-xs);
     padding: var(--space-sm) var(--space-xl);
     background: var(--color-primary);
-    color: oklch(97% 0.005 80);
+    color: #000000;
     border: none;
     border-radius: var(--radius-full);
     font-size: var(--text-base);
-    font-weight: 600;
+    font-weight: 800;
     cursor: pointer;
     transition: all 0.25s var(--ease-out-quart);
 }
@@ -329,11 +329,13 @@
     align-items: flex-end;
     gap: var(--space-xl);
     height: calc(100% - 40px);
+    box-sizing: border-box;
 }
 
 .vc-metric {
     display: flex;
     flex-direction: column;
+    padding-bottom: var(--space-md);
 }
 
 .vc-metric-value {
@@ -652,11 +654,11 @@
     gap: var(--space-xs);
     padding: var(--space-sm) var(--space-2xl);
     background: var(--color-primary);
-    color: oklch(97% 0.005 80);
+    color: #000000;
     border: none;
     border-radius: var(--radius-full);
     font-size: var(--text-base);
-    font-weight: 600;
+    font-weight: 800;
     cursor: pointer;
     transition: all 0.25s var(--ease-out-quart);
 }
