@@ -10,6 +10,7 @@ import {
     ChevronDown
 } from 'lucide-react';
 import cpLogo from '../../assets/cp-logo.png';
+import cpLogoEmblem from '../../assets/cp-logo-emblem.png';
 import './DashboardLayout.css';
 
 const DashboardLayout = () => {
@@ -64,10 +65,7 @@ const DashboardLayout = () => {
             <aside className="sidebar">
                 <div className="sidebar-header">
                     <div className="logo-area">
-                        <div className="logo-icon-wrap">
-                            <img src={cpLogo} alt="Connect & Prep" className="sidebar-logo-img" />
-                        </div>
-                        <span className="sidebar-text logo-text">Connect & Prep</span>
+                        <img src={cpLogo} alt="Connect & Prep" className="sidebar-logo-img" />
                     </div>
                 </div>
                 <nav className="sidebar-nav">

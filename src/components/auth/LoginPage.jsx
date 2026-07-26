@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
-import { GraduationCap, ArrowRight, Eye, EyeOff, BookOpen, Users, Sparkles } from 'lucide-react';
+import { GraduationCap, ArrowRight, Eye, EyeOff, Zap, BookOpen, Users, Shield } from 'lucide-react';
 import cpLogo from '../../assets/cp-logo.png';
+import cpLogoEmblem from '../../assets/cp-logo-emblem.png';
 import './LoginPage.css';
 
 const LoginPage = () => {
@@ -55,102 +56,118 @@ const LoginPage = () => {
 
     return (
         <div className="login-page">
-            {/* Left side — brand panel */}
-            <div className="login-brand-panel">
-                <div className="brand-content">
-                    <div className="brand-icon">
-                        <img src={cpLogo} alt="Connect & Prep" className="brand-logo-img" />
-                    </div>
-                    <h1 className="brand-title">Connect & Prep</h1>
-                    <p className="brand-tagline">
-                        Where academic excellence meets intelligent collaboration.
-                    </p>
+            {/* Brutalist Center Block */}
+            <div className="login-brutalist-frame">
+                {/* Top Banner */}
+                <div className="login-top-banner">
+                    <img src={cpLogoEmblem} alt="Connect & Prep" className="login-banner-logo" />
+                    <span className="login-banner-divider" />
+                    <span className="login-banner-title">CONNECT & PREP</span>
+                </div>
 
-                    <div className="brand-features">
-                        <div className="brand-feature-item">
-                            <BookOpen size={18} />
-                            <span>AI-powered study tools</span>
+                <div className="login-split">
+                    {/* Left: Branding */}
+                    <div className="login-left-block">
+                        <div className="login-badge-strip">
+                            <Zap size={14} />
+                            <span>SCHOOL PORTAL</span>
                         </div>
-                        <div className="brand-feature-item">
-                            <Users size={18} />
-                            <span>Peer mentorship network</span>
+                        <h1 className="login-hero-title">
+                            Learn.<br />
+                            Build.<br />
+                            <span className="hero-highlight">Excel.</span>
+                        </h1>
+                        <p className="login-hero-sub">
+                            Your all-in-one academic hub for attendance, homework, timetable, and more.
+                        </p>
+
+                        <div className="login-feature-pills">
+                            <div className="feature-pill">
+                                <BookOpen size={14} />
+                                <span>Smart Tools</span>
+                            </div>
+                            <div className="feature-pill">
+                                <Users size={14} />
+                                <span>Collaboration</span>
+                            </div>
+                            <div className="feature-pill">
+                                <Shield size={14} />
+                                <span>Secure</span>
+                            </div>
                         </div>
-                        <div className="brand-feature-item">
-                            <Sparkles size={18} />
-                            <span>Smart performance analytics</span>
+                    </div>
+
+                    {/* Right: Form */}
+                    <div className="login-right-block">
+                        <div className="login-form-box">
+                            <h2 className="form-box-title">Sign In</h2>
+                            <p className="form-box-sub">Enter your credentials to continue</p>
+
+                            <form onSubmit={handleLogin} className="login-form">
+                                <div className="brutal-field">
+                                    <label htmlFor="login-email">EMAIL / QUICK LOGIN</label>
+                                    <input
+                                        id="login-email"
+                                        type="text"
+                                        placeholder="Type 1, 2, or 3 for demo"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        autoComplete="username"
+                                    />
+                                </div>
+
+                                <div className="brutal-field">
+                                    <label htmlFor="login-password">PASSWORD</label>
+                                    <div className="password-wrap">
+                                        <input
+                                            id="login-password"
+                                            type={showPassword ? 'text' : 'password'}
+                                            placeholder="••••••••"
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
+                                            autoComplete="current-password"
+                                        />
+                                        <button
+                                            type="button"
+                                            className="pw-toggle"
+                                            onClick={() => setShowPassword(!showPassword)}
+                                            tabIndex={-1}
+                                        >
+                                            {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {error && <div className="login-error">{error}</div>}
+
+                                <button type="submit" className="login-submit-btn" disabled={loading}>
+                                    {loading ? (
+                                        <span className="login-loading">
+                                            <span className="spinner" />
+                                            Signing in...
+                                        </span>
+                                    ) : (
+                                        <span className="login-btn-content">
+                                            ENTER <ArrowRight size={16} />
+                                        </span>
+                                    )}
+                                </button>
+                            </form>
+
+                            <div className="login-quick-strip">
+                                <span>DEMO:</span>
+                                <kbd>1</kbd> Student
+                                <kbd>2</kbd> Teacher
+                                <kbd>3</kbd> Parent
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                {/* Decorative elements */}
-                <div className="brand-deco brand-deco-1" />
-                <div className="brand-deco brand-deco-2" />
-                <div className="brand-deco brand-deco-3" />
-            </div>
-
-            {/* Right side — login form */}
-            <div className="login-form-panel">
-                <div className="login-form-container">
-                    <div className="login-form-header">
-                        <h2>Welcome back</h2>
-                        <p>Sign in to your account to continue</p>
-                    </div>
-
-                    <form onSubmit={handleLogin} className="login-form">
-                        <div className="form-field">
-                            <label htmlFor="login-email">Email or Quick Login</label>
-                            <input
-                                id="login-email"
-                                type="text"
-                                placeholder="Enter 1 (Student), 2 (Teacher), 3 (Parent)"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                autoComplete="username"
-                            />
-                        </div>
-
-                        <div className="form-field">
-                            <label htmlFor="login-password">Password</label>
-                            <div className="password-input-wrapper">
-                                <input
-                                    id="login-password"
-                                    type={showPassword ? 'text' : 'password'}
-                                    placeholder="Enter your password"
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    autoComplete="current-password"
-                                />
-                                <button
-                                    type="button"
-                                    className="password-toggle"
-                                    onClick={() => setShowPassword(!showPassword)}
-                                    tabIndex={-1}
-                                >
-                                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                                </button>
-                            </div>
-                        </div>
-
-                        {error && <div className="login-error">{error}</div>}
-
-                        <button type="submit" className="login-submit-btn" disabled={loading}>
-                            {loading ? (
-                                <span className="login-loading">
-                                    <span className="spinner" />
-                                    Signing in...
-                                </span>
-                            ) : (
-                                <span className="login-btn-content">
-                                    Sign In
-                                    <ArrowRight size={18} />
-                                </span>
-                            )}
-                        </button>
-                    </form>
-
-                    <div className="login-hint">
-                        Quick access: type <strong>1</strong>, <strong>2</strong>, or <strong>3</strong> for demo accounts
-                    </div>
+                {/* Bottom Bar */}
+                <div className="login-bottom-bar">
+                    <GraduationCap size={14} />
+                    <span>Connect & Prep School Portal — All Rights Reserved</span>
                 </div>
             </div>
         </div>

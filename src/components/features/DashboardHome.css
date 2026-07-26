@@ -17,15 +17,18 @@
 }
 
 .dh-greeting {
-    font-family: var(--font-display);
+    font-family: var(--font-mono);
     font-size: var(--text-2xl);
-    color: var(--text-primary);
+    font-weight: 900;
+    color: #FFFFFF;
     margin-bottom: var(--space-2xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .dh-subtitle {
     font-size: var(--text-base);
-    color: var(--text-secondary);
+    color: #A0A0B2;
     margin: 0;
 }
 
@@ -38,16 +41,19 @@
     align-items: center;
     gap: var(--space-xs);
     font-size: var(--text-sm);
-    color: var(--text-secondary);
+    font-weight: 800;
+    color: #000000;
     padding: var(--space-xs) var(--space-md);
-    background: var(--bg-secondary);
-    border-radius: var(--radius-full);
-    border: 1px solid var(--border-subtle);
+    background: #FFD600;
+    border-radius: 4px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 3px 3px 0px #000000;
+    font-family: var(--font-mono);
 }
 
 .dh-divider {
     height: 1px;
-    background: var(--border-color);
+    background: rgba(255, 255, 255, 0.06);
     margin-bottom: var(--space-xl);
 }
 
@@ -64,15 +70,17 @@
     align-items: center;
     gap: var(--space-md);
     padding: var(--space-lg);
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
+    background: #111118;
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
     border-radius: var(--radius-lg);
+    box-shadow: 4px 4px 0px #000000;
     transition: all 0.25s var(--ease-out-quart);
 }
 
 .dh-stat-card:hover {
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
+    border-color: #FFD600;
+    box-shadow: 5px 5px 0px #FFD600;
+    transform: translate(-2px, -2px);
 }
 
 .dh-stat-icon {
@@ -83,6 +91,10 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    background: #FFD600 !important;
+    color: #000000 !important;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 2px 2px 0px #000000;
 }
 
 .dh-stat-body {
@@ -456,4 +468,64 @@
     .dh-roadmap-btn {
         align-self: flex-end;
     }
+}
+
+/* ── Brutalist Tilted Background Accent Squares ── */
+.dashboard-home-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.brutal-accent-square {
+    position: absolute;
+    background: rgba(255, 214, 0, 0.015);
+    border: 1.5px solid rgba(255, 214, 0, 0.05);
+    transform: rotate(45deg);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Positionings for Student view */
+.pos-student-1 {
+    top: 10%;
+    right: -40px;
+    width: 180px;
+    height: 180px;
+}
+
+.pos-student-2 {
+    bottom: 5%;
+    left: -60px;
+    width: 220px;
+    height: 220px;
+}
+
+/* Positionings for Teacher view */
+.pos-teacher-1 {
+    top: 8%;
+    right: -30px;
+    width: 160px;
+    height: 160px;
+}
+
+.pos-teacher-2 {
+    bottom: 10%;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+}
+
+/* Positionings for Parent view */
+.pos-parent-1 {
+    top: 5%;
+    right: -20px;
+    width: 150px;
+    height: 150px;
+}
+
+.pos-parent-2 {
+    bottom: 8%;
+    left: -40px;
+    width: 190px;
+    height: 190px;
 }

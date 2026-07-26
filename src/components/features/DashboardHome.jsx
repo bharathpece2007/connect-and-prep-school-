@@ -95,6 +95,8 @@ const DashboardHome = () => {
 
             {!parentView && !isTeacher ? (
                 <>
+                    <div className="brutal-accent-square pos-student-1" />
+                    <div className="brutal-accent-square pos-student-2" />
                     {/* Student Stats Row */}
                     <div className="dh-stats-row">
                         <div className="dh-stat-card animate-enter delay-100">
@@ -201,6 +203,8 @@ const DashboardHome = () => {
                 </>
             ) : isTeacher ? (
                 <>
+                    <div className="brutal-accent-square pos-teacher-1" />
+                    <div className="brutal-accent-square pos-teacher-2" />
                     {/* Teacher Stats Row */}
                     <div className="dh-stats-row">
                         <div className="dh-stat-card animate-enter delay-100">
@@ -283,6 +287,8 @@ const DashboardHome = () => {
             ) : (
                 /* Parent Overview */
                 <>
+                    <div className="brutal-accent-square pos-parent-1" />
+                    <div className="brutal-accent-square pos-parent-2" />
                     <div className="parent-overview-grid">
                         <div className="dh-parent-card animate-enter delay-100">
                             <div className="parent-card-header">

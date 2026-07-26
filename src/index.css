@@ -6,41 +6,46 @@
    ═══════════════════════════════════════════════════ */
 
 :root {
-  /* ── Color Palette (Dark Theme Default) ── */
-  --color-primary: oklch(45% 0.12 195);       /* Deep teal */
-  --color-primary-light: oklch(55% 0.10 195); /* Lighter teal */
-  --color-primary-dark: oklch(35% 0.12 195);  /* Darker teal */
+  /* ── Color Palette (Yellow & Black Neo-Brutalism + White Borders) ── */
+  --color-primary: #FFD600;           /* Electric Yellow */
+  --color-primary-light: #FFE033;     /* Light Electric Yellow */
+  --color-primary-dark: #E6C200;      /* Deep Gold */
+  --color-primary-contrast: #000000;  /* Black on yellow */
   
-  --color-accent: oklch(78% 0.16 75);         /* Warm amber */
-  --color-accent-hover: oklch(72% 0.16 75);   /* Amber hover */
+  --color-accent: #FFD600;            /* Electric Yellow */
+  --color-accent-hover: #FFE033;      /* Yellow hover */
   
-  --color-success: oklch(62% 0.15 155);       /* Forest green */
-  --color-error: oklch(58% 0.16 25);          /* Terracotta */
-  --color-warning: oklch(72% 0.14 65);        /* Warm orange */
-  --color-info: oklch(55% 0.10 240);          /* Soft blue */
+  --color-success: #10B981;           /* Electric Green */
+  --color-error: #EF4444;              /* Coral Red */
+  --color-warning: #F59E0B;            /* Amber Orange */
+  --color-info: #FFD600;               /* Bright Yellow */
   
-  /* ── Surfaces (Dark) ── */
-  --bg-primary: oklch(16% 0.01 260);          /* Deep charcoal */
-  --bg-secondary: oklch(20% 0.01 260);        /* Slightly lighter */
-  --bg-tertiary: oklch(24% 0.01 260);         /* Cards/elevated */
-  --bg-app: oklch(14% 0.01 260);              /* App background */
+  /* ── Surfaces (Pitch Dark) ── */
+  --bg-app: #0A0A0E;                  /* Pitch Black background */
+  --bg-primary: #111116;              /* Deep Charcoal */
+  --bg-secondary: #18181F;            /* Slightly lighter dark */
+  --bg-tertiary: #1E1E26;             /* Elevated cards */
+  --bg-card: #14141A;                 /* Card surface */
   
   /* ── Text ── */
-  --text-primary: oklch(93% 0.005 80);        /* Warm off-white */
-  --text-secondary: oklch(65% 0.01 260);      /* Muted */
-  --text-tertiary: oklch(50% 0.01 260);       /* Very muted */
-  --text-inverse: oklch(16% 0.005 260);       /* For light surfaces */
+  --text-primary: #FFFFFF;            /* Pure white */
+  --text-secondary: #A0A0B2;          /* Muted text */
+  --text-tertiary: #6C6C80;           /* Darker muted */
+  --text-inverse: #000000;            /* Black for bright surfaces */
   
-  /* ── Borders ── */
-  --border-color: oklch(28% 0.01 260);
-  --border-subtle: oklch(22% 0.01 260);
+  /* ── Borders (White Tint Brutalism) ── */
+  --border-color: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-brutal: 2px solid rgba(255, 255, 255, 0.18);
+  --border-white: rgba(255, 255, 255, 0.15);
   
-  /* ── Shadows ── */
-  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.15);
-  --shadow-md: 0 4px 12px oklch(0% 0 0 / 0.2);
-  --shadow-lg: 0 8px 24px oklch(0% 0 0 / 0.25);
-  --shadow-xl: 0 16px 48px oklch(0% 0 0 / 0.3);
-  --shadow-glow: 0 0 24px oklch(45% 0.12 195 / 0.15);
+  /* ── Neo-Brutalist Shadows ── */
+  --shadow-sm: 3px 3px 0px #000000;
+  --shadow-md: 4px 4px 0px #000000;
+  --shadow-lg: 6px 6px 0px #000000;
+  --shadow-xl: 8px 8px 0px #000000;
+  --shadow-yellow: 4px 4px 0px #FFD600;
+  --shadow-glow: 0 0 20px rgba(255, 214, 0, 0.25);
   
   /* ── Spacing Scale ── */
   --space-2xs: 0.25rem;   /* 4px */
@@ -53,12 +58,12 @@
   --space-3xl: 4rem;      /* 64px */
   --space-4xl: 6rem;      /* 96px */
   
-  /* ── Border Radius ── */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-full: 9999px;
+  /* ── Border Radius (Neo-Brutalism Crisp) ── */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 6px;
   
   /* ── Easing Curves ── */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -67,19 +72,19 @@
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   
   /* ── Typography ── */
-  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-display: 'DM Mono', 'Space Grotesk', monospace, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'DM Mono', 'Menlo', monospace;
+  --font-mono: 'DM Mono', 'JetBrains Mono', monospace;
   
-  --text-xs: clamp(0.7rem, 0.65rem + 0.2vw, 0.75rem);
-  --text-sm: clamp(0.8rem, 0.75rem + 0.2vw, 0.875rem);
-  --text-base: clamp(0.9rem, 0.85rem + 0.2vw, 1rem);
-  --text-lg: clamp(1.05rem, 0.95rem + 0.3vw, 1.125rem);
-  --text-xl: clamp(1.15rem, 1rem + 0.4vw, 1.25rem);
-  --text-2xl: clamp(1.4rem, 1.1rem + 0.8vw, 1.5rem);
-  --text-3xl: clamp(1.7rem, 1.3rem + 1vw, 2rem);
-  --text-4xl: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);
-  --text-5xl: clamp(2.5rem, 1.8rem + 2vw, 3.5rem);
+  --text-xs: clamp(0.78rem, 0.72rem + 0.2vw, 0.84rem);
+  --text-sm: clamp(0.88rem, 0.82rem + 0.2vw, 0.95rem);
+  --text-base: clamp(0.98rem, 0.92rem + 0.2vw, 1.08rem);
+  --text-lg: clamp(1.12rem, 1.02rem + 0.3vw, 1.22rem);
+  --text-xl: clamp(1.24rem, 1.12rem + 0.4vw, 1.36rem);
+  --text-2xl: clamp(1.5rem, 1.2rem + 0.8vw, 1.62rem);
+  --text-3xl: clamp(1.82rem, 1.42rem + 1vw, 2.15rem);
+  --text-4xl: clamp(2.15rem, 1.65rem + 1.5vw, 2.7rem);
+  --text-5xl: clamp(2.65rem, 1.95rem + 2vw, 3.75rem);
   
   /* ── Component Tokens ── */
   --sidebar-width-collapsed: 72px;
@@ -93,33 +98,34 @@
   font-size: 100%;
 }
 
-/* ── Light Theme ── */
+/* ── Force dark brutalism in all themes ── */
 :root[data-theme="light"] {
-  --color-primary: oklch(42% 0.12 195);
-  --color-primary-light: oklch(50% 0.10 195);
-  --color-primary-dark: oklch(35% 0.14 195);
+  --color-primary: #FFD600;
+  --color-primary-light: #FFE033;
+  --color-primary-dark: #E6C200;
+  --color-primary-contrast: #000000;
   
-  --color-accent: oklch(68% 0.16 75);
-  --color-accent-hover: oklch(62% 0.16 75);
+  --color-accent: #FFD600;
+  --color-accent-hover: #FFE033;
   
-  --bg-primary: oklch(99% 0.003 80);            /* Warm white */
-  --bg-secondary: oklch(97% 0.005 80);           /* Cream */
-  --bg-tertiary: oklch(99% 0.003 80);            /* Cards */
-  --bg-app: oklch(96% 0.008 80);                 /* Warm off-white */
+  --bg-primary: #111116;
+  --bg-secondary: #18181F;
+  --bg-tertiary: #1E1E26;
+  --bg-app: #0A0A0E;
   
-  --text-primary: oklch(18% 0.005 260);
-  --text-secondary: oklch(45% 0.01 260);
-  --text-tertiary: oklch(60% 0.01 260);
-  --text-inverse: oklch(96% 0.005 80);
+  --text-primary: #FFFFFF;
+  --text-secondary: #A0A0B2;
+  --text-tertiary: #6C6C80;
+  --text-inverse: #000000;
   
-  --border-color: oklch(88% 0.005 80);
-  --border-subtle: oklch(92% 0.005 80);
+  --border-color: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.06);
   
-  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.04);
-  --shadow-md: 0 4px 12px oklch(0% 0 0 / 0.06);
-  --shadow-lg: 0 8px 24px oklch(0% 0 0 / 0.08);
-  --shadow-xl: 0 16px 48px oklch(0% 0 0 / 0.1);
-  --shadow-glow: 0 0 24px oklch(42% 0.12 195 / 0.08);
+  --shadow-sm: 3px 3px 0px #000000;
+  --shadow-md: 4px 4px 0px #000000;
+  --shadow-lg: 6px 6px 0px #000000;
+  --shadow-xl: 8px 8px 0px #000000;
+  --shadow-glow: 0 0 20px rgba(255, 214, 0, 0.25);
 }
 
 /* ═══════════════════════════════════════════════════
