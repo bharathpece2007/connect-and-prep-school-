@@ -6,8 +6,10 @@ import { mockBackend } from '../../services/mockBackend';
 import {
     LogOut, Layout, GraduationCap, Calendar,
     Clock, Bell, Sun, Moon, MessageSquare, FileText,
-    BookOpenCheck, BarChart2, Megaphone, Heart, User, Bot
+    BookOpenCheck, BarChart2, Megaphone, Heart, User, Bot,
+    ChevronDown
 } from 'lucide-react';
+import cpLogo from '../../assets/cp-logo.png';
 import './DashboardLayout.css';
 
 const DashboardLayout = () => {
@@ -62,8 +64,10 @@ const DashboardLayout = () => {
             <aside className="sidebar">
                 <div className="sidebar-header">
                     <div className="logo-area">
-                        <GraduationCap size={32} />
-                        <span className="sidebar-text">Connect & Prep</span>
+                        <div className="logo-icon-wrap">
+                            <img src={cpLogo} alt="Connect & Prep" className="sidebar-logo-img" />
+                        </div>
+                        <span className="sidebar-text logo-text">Connect & Prep</span>
                     </div>
                 </div>
                 <nav className="sidebar-nav">
@@ -87,13 +91,18 @@ const DashboardLayout = () => {
             <main className="main-content">
                 <header className="top-bar">
                     <h2>{currentLabel}</h2>
-                    <div className="header-right-section" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-                        <button className="notification-btn-header" onClick={toggleTheme} style={{ marginRight: '-10px' }}>
-                            {theme === 'dark' ? <Sun size={24} /> : <Moon size={24} />}
+                    <div className="header-right-section">
+                        <button
+                            className="header-icon-btn"
+                            onClick={toggleTheme}
+                            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                        >
+                            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
                         </button>
+
                         <div className="notif-wrapper">
-                            <button className="notification-btn-header" onClick={() => setNotifOpen(!notifOpen)}>
-                                <Bell size={24} />
+                            <button className="header-icon-btn" onClick={() => setNotifOpen(!notifOpen)}>
+                                <Bell size={20} />
                                 {unreadCount > 0 && <span className="notif-badge">{unreadCount}</span>}
                             </button>
                             {notifOpen && (
@@ -101,24 +110,29 @@ const DashboardLayout = () => {
                                     <div className="notif-dropdown">
                                         <div className="notif-dropdown-header">
                                             <h4>Notifications</h4>
-                                            <span>{unreadCount} unread</span>
+                                            <span className="notif-count">{unreadCount} unread</span>
                                         </div>
-                                        {notifications.map(n => (
-                                            <div key={n.id} className={`notif-item ${n.read ? 'read' : 'unread'}`}>
-                                                <div className="notif-icon"><Bell size={16} /></div>
-                                                <div className="notif-body">
-                                                    <strong>{n.title}</strong>
-                                                    <p>{n.message}</p>
-                                                    <span className="notif-time">{n.time}</span>
+                                        <div className="notif-list">
+                                            {notifications.map(n => (
+                                                <div key={n.id} className={`notif-item ${n.read ? 'read' : 'unread'}`}>
+                                                    <div className="notif-icon-wrap">
+                                                        <Bell size={14} />
+                                                    </div>
+                                                    <div className="notif-body">
+                                                        <strong>{n.title}</strong>
+                                                        <p>{n.message}</p>
+                                                        <span className="notif-time">{n.time}</span>
+                                                    </div>
+                                                    {!n.read && <div className="unread-dot" />}
                                                 </div>
-                                                {!n.read && <div className="unread-dot" />}
-                                            </div>
-                                        ))}
+                                            ))}
+                                        </div>
                                     </div>
                                     <div className="backdrop" onClick={() => setNotifOpen(false)} />
                                 </>
                             )}
                         </div>
+
                         <div className="profile-dropdown-container">
                             <ProfileMenu user={user} logout={handleLogout} />
                         </div>
@@ -146,15 +160,16 @@ const ProfileMenu = ({ user, logout }) => {
                     <span className="name">{user?.name || 'User'}</span>
                     <span className="role">{user?.role || 'Student'}</span>
                 </div>
+                <ChevronDown size={16} className={`chevron ${isOpen ? 'open' : ''}`} />
             </button>
             {isOpen && (
                 <div className="dropdown-menu">
                     <div className="dropdown-header">
-                        <p className="d-name">Name: {user?.name}</p>
-                        <p className="d-usn">Role: {user?.role}</p>
+                        <p className="d-name">{user?.name}</p>
+                        <p className="d-role">{user?.role}</p>
                     </div>
                     <div className="dropdown-item logout" onClick={logout}>
-                        <LogOut size={16} /> Logout
+                        <LogOut size={16} /> Sign Out
                     </div>
                 </div>
             )}

@@ -1,105 +1,187 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+
+/* ═══════════════════════════════════════════════════
+   DESIGN SYSTEM — Connect & Prep
+   Warm Editorial Aesthetic
+   ═══════════════════════════════════════════════════ */
 
 :root {
-  /* Dark Neo-Brutalist Palette */
-  --bg-primary: #050505;
-  /* Pitch Black */
-  --bg-secondary: #2C2C2C;
-  /* Dark Gray */
-
-  --border-color: #ffffff;
-  /* Stark White Borders */
-  --border-width: 2px;
-
-  /* Hard White Shadows for High Contrast */
-  --shadow-hard: 4px 4px 0px #ffffff;
-  --shadow-hover: 6px 6px 0px #ffffff;
-
-  /* Vibrant Neon Accents */
-  --accent-primary: #a78bfa;
-  /* Light Violet */
-  --accent-secondary: #f472b6;
-  /* Pink */
-  --accent-action: #fbbf24;
-  /* Amber */
-  --success: #4ade80;
-  /* Neon Green */
-  --error: #f87171;
-  /* Pastel Red */
-
-  --text-primary: #ffffff;
-  --text-secondary: #a3a3a3;
-  --text-inverse: #000000;
-
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  line-height: 1.5;
+  /* ── Color Palette (Dark Theme Default) ── */
+  --color-primary: oklch(45% 0.12 195);       /* Deep teal */
+  --color-primary-light: oklch(55% 0.10 195); /* Lighter teal */
+  --color-primary-dark: oklch(35% 0.12 195);  /* Darker teal */
+  
+  --color-accent: oklch(78% 0.16 75);         /* Warm amber */
+  --color-accent-hover: oklch(72% 0.16 75);   /* Amber hover */
+  
+  --color-success: oklch(62% 0.15 155);       /* Forest green */
+  --color-error: oklch(58% 0.16 25);          /* Terracotta */
+  --color-warning: oklch(72% 0.14 65);        /* Warm orange */
+  --color-info: oklch(55% 0.10 240);          /* Soft blue */
+  
+  /* ── Surfaces (Dark) ── */
+  --bg-primary: oklch(16% 0.01 260);          /* Deep charcoal */
+  --bg-secondary: oklch(20% 0.01 260);        /* Slightly lighter */
+  --bg-tertiary: oklch(24% 0.01 260);         /* Cards/elevated */
+  --bg-app: oklch(14% 0.01 260);              /* App background */
+  
+  /* ── Text ── */
+  --text-primary: oklch(93% 0.005 80);        /* Warm off-white */
+  --text-secondary: oklch(65% 0.01 260);      /* Muted */
+  --text-tertiary: oklch(50% 0.01 260);       /* Very muted */
+  --text-inverse: oklch(16% 0.005 260);       /* For light surfaces */
+  
+  /* ── Borders ── */
+  --border-color: oklch(28% 0.01 260);
+  --border-subtle: oklch(22% 0.01 260);
+  
+  /* ── Shadows ── */
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.15);
+  --shadow-md: 0 4px 12px oklch(0% 0 0 / 0.2);
+  --shadow-lg: 0 8px 24px oklch(0% 0 0 / 0.25);
+  --shadow-xl: 0 16px 48px oklch(0% 0 0 / 0.3);
+  --shadow-glow: 0 0 24px oklch(45% 0.12 195 / 0.15);
+  
+  /* ── Spacing Scale ── */
+  --space-2xs: 0.25rem;   /* 4px */
+  --space-xs: 0.5rem;     /* 8px */
+  --space-sm: 0.75rem;    /* 12px */
+  --space-md: 1rem;       /* 16px */
+  --space-lg: 1.5rem;     /* 24px */
+  --space-xl: 2rem;       /* 32px */
+  --space-2xl: 3rem;      /* 48px */
+  --space-3xl: 4rem;      /* 64px */
+  --space-4xl: 6rem;      /* 96px */
+  
+  /* ── Border Radius ── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  
+  /* ── Easing Curves ── */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* ── Typography ── */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'DM Mono', 'Menlo', monospace;
+  
+  --text-xs: clamp(0.7rem, 0.65rem + 0.2vw, 0.75rem);
+  --text-sm: clamp(0.8rem, 0.75rem + 0.2vw, 0.875rem);
+  --text-base: clamp(0.9rem, 0.85rem + 0.2vw, 1rem);
+  --text-lg: clamp(1.05rem, 0.95rem + 0.3vw, 1.125rem);
+  --text-xl: clamp(1.15rem, 1rem + 0.4vw, 1.25rem);
+  --text-2xl: clamp(1.4rem, 1.1rem + 0.8vw, 1.5rem);
+  --text-3xl: clamp(1.7rem, 1.3rem + 1vw, 2rem);
+  --text-4xl: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);
+  --text-5xl: clamp(2.5rem, 1.8rem + 2vw, 3.5rem);
+  
+  /* ── Component Tokens ── */
+  --sidebar-width-collapsed: 72px;
+  --sidebar-width-expanded: 260px;
+  --topbar-height: 64px;
+  
+  font-family: var(--font-body);
+  line-height: 1.6;
   color: var(--text-primary);
-  /* Default app background matches primary */
-  --bg-app-background: var(--bg-primary);
-  /* Default card background matches secondary */
-  --bg-card: var(--bg-secondary);
-  background-color: var(--bg-app-background);
+  background-color: var(--bg-app);
   font-size: 100%;
 }
 
+/* ── Light Theme ── */
 :root[data-theme="light"] {
-  --bg-primary: #ffffff;
-  --bg-secondary: #ffffff;
-
-  /* Card background becomes clean white */
-  --bg-card: #ffffff;
-
-  /* Premium light app background */
-  --bg-app-background: #f3f4f6;
-
-  /* Neobrutalist stark outlines & shadows */
-  --border-color: #111827;
-  --shadow-hard: 4px 4px 0px #111827;
-  --shadow-hover: 6px 6px 0px #111827;
+  --color-primary: oklch(42% 0.12 195);
+  --color-primary-light: oklch(50% 0.10 195);
+  --color-primary-dark: oklch(35% 0.14 195);
   
-  /* High contrast primary text & dimmed soft grey secondary text for hierarchy */
-  --text-primary: #111827;
-  --text-secondary: #555c68;
-  --text-inverse: #ffffff;
+  --color-accent: oklch(68% 0.16 75);
+  --color-accent-hover: oklch(62% 0.16 75);
+  
+  --bg-primary: oklch(99% 0.003 80);            /* Warm white */
+  --bg-secondary: oklch(97% 0.005 80);           /* Cream */
+  --bg-tertiary: oklch(99% 0.003 80);            /* Cards */
+  --bg-app: oklch(96% 0.008 80);                 /* Warm off-white */
+  
+  --text-primary: oklch(18% 0.005 260);
+  --text-secondary: oklch(45% 0.01 260);
+  --text-tertiary: oklch(60% 0.01 260);
+  --text-inverse: oklch(96% 0.005 80);
+  
+  --border-color: oklch(88% 0.005 80);
+  --border-subtle: oklch(92% 0.005 80);
+  
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.04);
+  --shadow-md: 0 4px 12px oklch(0% 0 0 / 0.06);
+  --shadow-lg: 0 8px 24px oklch(0% 0 0 / 0.08);
+  --shadow-xl: 0 16px 48px oklch(0% 0 0 / 0.1);
+  --shadow-glow: 0 0 24px oklch(42% 0.12 195 / 0.08);
+}
 
-  /* Beautiful dimmed violet/indigo brand accent in light theme */
-  --accent-primary: #6366f1;
+/* ═══════════════════════════════════════════════════
+   GLOBAL RESET & BASE
+   ═══════════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  /* Dot Matrix Pattern (White dots on Black) */
-  min-height: 100vh;
-  /* Dot Matrix Pattern */
-  background: var(--bg-app-background);
-  /* Overlay dot pattern lightly if desired, or remove for cleaner look */
-  /* background-image: radial-gradient(var(--text-secondary) 1px, transparent 1px); */
-  background-size: 24px 24px;
+  background: var(--bg-app);
   color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Scrollbar */
-/* Global Animations */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   ANIMATION KEYFRAMES
+   ═══════════════════════════════════════════════════ */
+
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @keyframes slideInRight {
   from {
     opacity: 0;
-    transform: translateX(20px);
+    transform: translateX(16px);
   }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
 
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
   to {
     opacity: 1;
     transform: translateX(0);
@@ -109,87 +191,110 @@ body {
 @keyframes scaleIn {
   from {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.95);
   }
-
   to {
     opacity: 1;
     transform: scale(1);
   }
 }
 
-/* Utility Classes for Animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes slide-indicator {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ═══════════════════════════════════════════════════
+   UTILITY ANIMATION CLASSES
+   ═══════════════════════════════════════════════════ */
+
 .animate-enter {
-  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInUp 0.5s var(--ease-out-expo) forwards;
   opacity: 0;
-  /* Starte hidden */
 }
 
 .animate-scale {
-  animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: scaleIn 0.4s var(--ease-out-expo) forwards;
   opacity: 0;
 }
 
-/* Stagger Delays */
-.delay-100 {
-  animation-delay: 100ms;
+.animate-slide-right {
+  animation: slideInRight 0.5s var(--ease-out-expo) forwards;
+  opacity: 0;
 }
 
-.delay-200 {
-  animation-delay: 200ms;
+.delay-50  { animation-delay: 50ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-250 { animation-delay: 250ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ═══════════════════════════════════════════════════
+   GLOBAL INTERACTIVE TRANSITIONS
+   ═══════════════════════════════════════════════════ */
+
+a, button, input, select, textarea {
+  transition: all 0.2s var(--ease-out-quart);
 }
 
-.delay-300 {
-  animation-delay: 300ms;
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
 }
 
-.delay-400 {
-  animation-delay: 400ms;
+button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
-.delay-500 {
-  animation-delay: 500ms;
-}
+/* ═══════════════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════════════ */
 
-/* Refined Button Interactions */
-button:active {
-  transform: translate(2px, 2px);
-  /* Reduce shadow on press for tactile feel */
-  box-shadow: 2px 2px 0px var(--shadow-hard) !important;
-}
-
-/* Smooth Transitions */
-a,
-button,
-.card,
-.stat-card,
-.short-card,
-input {
-  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.fade-in {
-  animation: fadeInUp 0.8s ease-out forwards;
-}
-
-/* Scrollbar Polish */
 ::-webkit-scrollbar {
-  width: 8px;
-  background: var(--bg-primary);
-  border-left: 2px solid var(--border-color);
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--text-primary);
-  border: 2px solid var(--bg-primary);
-  border-radius: 0;
-  /* Square thumb for brutalist look */
+  background: var(--border-color);
+  border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-secondary);
+  background: var(--text-tertiary);
+}
+
+/* ═══════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

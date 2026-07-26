@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import {
     LogIn, Bot, HelpCircle, Flame, BarChart2,
     CheckCircle2, BookOpen, User,
-    Sparkles, Target, TrendingUp, Zap, ArrowRight
+    Sparkles, Target, TrendingUp, Zap, ArrowRight,
+    GraduationCap, Clock, Shield, Users
 } from 'lucide-react';
+import cpLogo from '../../assets/cp-logo.png';
 import './LandingPage.css';
 
 const LandingPage = () => {
@@ -40,14 +42,16 @@ const LandingPage = () => {
             {/* ── NAV ─────────────────────────────────── */}
             <nav className="landing-nav">
                 <div className="nav-brand">
-                    <span className="nav-dot" />
-                    <span className="nav-logo-text">C&P</span>
+                    <img src={cpLogo} alt="Connect & Prep Logo" className="nav-brand-logo-img" />
+                    <span className="nav-logo-text">Connect & Prep</span>
                 </div>
                 <div className="nav-links">
+                    <a href="#about" className="nav-link">About</a>
+                    <a href="#features" className="nav-link">Features</a>
                 </div>
                 <button className="login-tab" onClick={() => navigate('/login')}>
                     <LogIn size={16} />
-                    LOGIN
+                    Sign In
                 </button>
             </nav>
 
@@ -55,18 +59,27 @@ const LandingPage = () => {
             <section className="hero-section">
                 <div className="hero-left">
                     <div className="hero-eyebrow scroll-reveal">
-                        <span className="tag-nexus">TECH NEXUS</span>
-                        <span className="tag-live"><span className="live-dot" />LIVE PLATFORM</span>
+                        <span className="tag-nexus">ACADEMIC PLATFORM</span>
+                        <span className="tag-live"><span className="live-dot" />NOW LIVE</span>
                     </div>
                     <h1 className="hero-h1 scroll-reveal">
-                        CONNECT<br />
-                        <span className="h1-accent">&amp;</span><br />
-                        PREP
+                        Study Smarter,<br />
+                        <span className="h1-accent">Together.</span>
                     </h1>
                     <p className="hero-desc scroll-reveal">
-                        Experience unified peer-mentorship and resource sharing in a seamless,
-                        zero-clutter environment. Welcome to the future of academic collaboration.
+                        Experience unified peer-mentorship and AI-powered resource sharing in a seamless,
+                        zero-clutter environment. The future of academic collaboration is here.
                     </p>
+
+                    <div className="hero-actions scroll-reveal">
+                        <button className="hero-cta-primary" onClick={() => navigate('/login')}>
+                            Get Started
+                            <ArrowRight size={18} />
+                        </button>
+                        <a href="#features" className="hero-cta-secondary">
+                            Explore Features
+                        </a>
+                    </div>
 
                     <div className="hero-stats scroll-reveal">
                         <div className="stat-item">
@@ -87,48 +100,41 @@ const LandingPage = () => {
                 </div>
 
                 <div className="hero-right">
-                    {/* Cinematic classroom illustration */}
-                    <div className="classroom-scene scroll-reveal">
-                        <div className="scene-glow" />
-                        {/* Chalkboard */}
-                        <div className="chalkboard">
-                            <div className="chalk-header">Advanced Particle Physics</div>
-                            <div className="chalk-formula">E = mc²</div>
-                            <div className="chalk-line" />
-                            <div className="chalk-notes">
-                                <div className="chalk-note-line w-80" />
-                                <div className="chalk-note-line w-60" />
-                                <div className="chalk-note-line w-70" />
+                    <div className="hero-visual scroll-reveal">
+                        {/* Abstract dashboard preview */}
+                        <div className="visual-card visual-card-main">
+                            <div className="vc-header">
+                                <div className="vc-dots">
+                                    <span /><span /><span />
+                                </div>
+                                <span className="vc-title">Dashboard</span>
                             </div>
-                        </div>
-                        {/* Mentor figure */}
-                        <div className="mentor-figure">
-                            <div className="mentor-body">
-                                <div className="mentor-head" />
-                                <div className="mentor-torso" />
-                            </div>
-                            <div className="mentor-desk">
-                                <div className="desk-top" />
-                                <div className="desk-laptop">
-                                    <div className="laptop-screen">
-                                        <div className="laptop-line" />
-                                        <div className="laptop-line short" />
-                                        <div className="laptop-bar" />
-                                    </div>
+                            <div className="vc-body">
+                                <div className="vc-metric">
+                                    <span className="vc-metric-value">92%</span>
+                                    <span className="vc-metric-label">Attendance</span>
+                                </div>
+                                <div className="vc-bars">
+                                    <div className="vc-bar" style={{ height: '60%' }} />
+                                    <div className="vc-bar" style={{ height: '80%' }} />
+                                    <div className="vc-bar" style={{ height: '45%' }} />
+                                    <div className="vc-bar" style={{ height: '90%' }} />
+                                    <div className="vc-bar" style={{ height: '70%' }} />
                                 </div>
                             </div>
                         </div>
-                        {/* Floating UI elements */}
+
+                        {/* Floating cards */}
                         <div className="float-card float-card-1">
-                            <Sparkles size={14} color="#FF5F15" />
+                            <Sparkles size={14} />
                             <span>AI Insight Ready</span>
                         </div>
                         <div className="float-card float-card-2">
-                            <TrendingUp size={14} color="#4ade80" />
-                            <span>Score ↑ 24%</span>
+                            <TrendingUp size={14} />
+                            <span>Score Up 24%</span>
                         </div>
                         <div className="float-card float-card-3">
-                            <Target size={14} color="#a78bfa" />
+                            <Target size={14} />
                             <span>Goal: 95%</span>
                         </div>
                     </div>
@@ -141,7 +147,7 @@ const LandingPage = () => {
                     <div className="philosophy-tag"><Zap size={14} /> OUR PHILOSOPHY</div>
                     <p className="philosophy-text">
                         We believe every student deserves access to institutional-grade intelligence.
-                        Connect &amp; Prep eliminates the gap between <em>knowing</em> and <em>achieving</em>
+                        Connect & Prep eliminates the gap between <em>knowing</em> and <em>achieving</em>
                         by pairing AI precision with peer-driven momentum — giving your academics the
                         lift they deserve.
                     </p>
@@ -155,77 +161,71 @@ const LandingPage = () => {
                     <h2 className="section-h2">Built to <span className="accent-text">Elevate</span> Every Student</h2>
                 </div>
 
-                <div className="feature-grid-2x2">
-                    <div className="feature-grid-card card-ai scroll-reveal">
-                        <div className="card-top-row">
-                            <div className="card-icon-wrapper"><Bot size={28} /></div>
-                            <span className="card-badge">AI-POWERED</span>
+                <div className="feature-grid-bento">
+                    <div className="feature-bento-card bento-large card-ai scroll-reveal">
+                        <div className="bento-card-icon">
+                            <Bot size={28} />
                         </div>
-                        <div className="card-content">
-                            <h3>Prep Box AI</h3>
-                            <p>Your 24/7 AI Study Companion. Get instant, personalized study materials, summaries, and smart flashcards tailored to your curriculum.</p>
-                        </div>
-                        <div className="card-footer-link">Explore <ArrowRight size={14} /></div>
+                        <span className="bento-badge">AI-POWERED</span>
+                        <h3>Prep Box AI</h3>
+                        <p>Your 24/7 AI Study Companion. Get instant, personalized study materials, summaries, and smart flashcards tailored to your curriculum.</p>
+                        <div className="bento-link">Explore <ArrowRight size={14} /></div>
                     </div>
 
-                    <div className="feature-grid-card card-doubt scroll-reveal">
-                        <div className="card-top-row">
-                            <div className="card-icon-wrapper"><HelpCircle size={28} /></div>
-                            <span className="card-badge">INSTANT</span>
+                    <div className="feature-bento-card card-doubt scroll-reveal">
+                        <div className="bento-card-icon">
+                            <HelpCircle size={24} />
                         </div>
-                        <div className="card-content">
-                            <h3>Doubt Solving</h3>
-                            <p>Stuck on a problem? Snap, upload, and solve. Get step-by-step interactive breakdowns for complex equations instantly.</p>
-                        </div>
-                        <div className="card-footer-link">Explore <ArrowRight size={14} /></div>
+                        <span className="bento-badge">INSTANT</span>
+                        <h3>Doubt Solving</h3>
+                        <p>Snap, upload, and solve. Get step-by-step interactive breakdowns for complex equations.</p>
+                        <div className="bento-link">Explore <ArrowRight size={14} /></div>
                     </div>
 
-                    <div className="feature-grid-card card-streak scroll-reveal">
-                        <div className="card-top-row">
-                            <div className="card-icon-wrapper"><Flame size={28} /></div>
-                            <span className="card-badge">GAMIFIED</span>
+                    <div className="feature-bento-card card-streak scroll-reveal">
+                        <div className="bento-card-icon">
+                            <Flame size={24} />
                         </div>
-                        <div className="card-content">
-                            <h3>Study Streams</h3>
-                            <p>Gamify your daily learning. Track your homework streaks, complete pending tasks, and level up your academic consistency.</p>
-                        </div>
-                        <div className="card-footer-link">Explore <ArrowRight size={14} /></div>
+                        <span className="bento-badge">GAMIFIED</span>
+                        <h3>Study Streams</h3>
+                        <p>Gamify your daily learning. Track homework streaks and level up your consistency.</p>
+                        <div className="bento-link">Explore <ArrowRight size={14} /></div>
                     </div>
 
-                    <div className="feature-grid-card card-analytics scroll-reveal">
-                        <div className="card-top-row">
-                            <div className="card-icon-wrapper"><BarChart2 size={28} /></div>
-                            <span className="card-badge">SMART</span>
+                    <div className="feature-bento-card bento-wide card-analytics scroll-reveal">
+                        <div className="bento-card-icon">
+                            <BarChart2 size={28} />
                         </div>
-                        <div className="card-content">
-                            <h3>Performance Analytics</h3>
-                            <p>Visualizing your success. Dive into deep insights, track your subject strengths, and watch your progress climb.</p>
-                        </div>
-                        <div className="card-footer-link">Explore <ArrowRight size={14} /></div>
+                        <span className="bento-badge">SMART</span>
+                        <h3>Performance Analytics</h3>
+                        <p>Dive into deep insights, track subject strengths, and watch your progress climb with beautiful visualizations.</p>
+                        <div className="bento-link">Explore <ArrowRight size={14} /></div>
                     </div>
                 </div>
             </section>
 
             {/* ── SOCIAL PROOF STRIP ──────────────────── */}
             <section className="proof-strip scroll-reveal">
-                <div className="proof-item"><CheckCircle2 size={16} color="#4ade80" /><span>Verified Student Community</span></div>
+                <div className="proof-item"><CheckCircle2 size={16} /><span>Verified Student Community</span></div>
                 <div className="proof-dot" />
-                <div className="proof-item"><BookOpen size={16} color="#FF5F15" /><span>University-Aligned Curriculum</span></div>
+                <div className="proof-item"><BookOpen size={16} /><span>University-Aligned Curriculum</span></div>
                 <div className="proof-dot" />
-                <div className="proof-item"><User size={16} color="#a78bfa" /><span>Peer Mentor Network</span></div>
+                <div className="proof-item"><Users size={16} /><span>Peer Mentor Network</span></div>
                 <div className="proof-dot" />
-                <div className="proof-item"><Sparkles size={16} color="#FF5F15" /><span>AI-Powered Predictions</span></div>
+                <div className="proof-item"><Shield size={16} /><span>Safe & Secure Platform</span></div>
             </section>
 
             {/* ── CTA FOOTER ──────────────────────────── */}
             <section className="cta-footer scroll-reveal">
-                <div className="cta-glow" />
                 <span className="section-eyebrow">READY TO ELEVATE?</span>
                 <h2 className="cta-h2">Stop Studying Harder.<br /><span className="accent-text">Start Studying Smarter.</span></h2>
                 <p className="cta-sub">
-                    Join thousands of students who have already lifted their academic performance with Connect &amp; Prep.
+                    Join thousands of students who have already elevated their academic performance.
                 </p>
-
+                <button className="cta-btn" onClick={() => navigate('/login')}>
+                    Get Started Today
+                    <ArrowRight size={18} />
+                </button>
             </section>
 
         </div>

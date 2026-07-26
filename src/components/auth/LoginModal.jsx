@@ -64,7 +64,7 @@ const LoginModal = ({ isOpen, onClose }) => {
 
                 <div className="modal-header">
                     <div className="modal-logo-icon">
-                        <GraduationCap size={56} strokeWidth={1.5} />
+                        <img src={cpLogo} alt="Connect & Prep" className="modal-logo-img" />
                     </div>
                     <h1>CONNECT & PREP</h1>
                 </div>

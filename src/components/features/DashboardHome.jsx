@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
     PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
     BarChart, Bar, XAxis, YAxis, CartesianGrid
 } from 'recharts';
-import { Calendar, CheckCircle, Clock, AlertCircle, TrendingUp, Target, ToggleLeft, ToggleRight } from 'lucide-react';
+import { Calendar, CheckCircle, Clock, AlertCircle, TrendingUp, Target, Flame, BarChart2, BookOpen, Wallet, FileText } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import './DashboardHome.css';
 
@@ -15,6 +15,8 @@ const DashboardHome = () => {
     const parentView = user?.role === 'parent';
 
     const today = new Date();
+    const hours = today.getHours();
+    const greeting = hours < 12 ? 'Good morning' : hours < 17 ? 'Good afternoon' : 'Good evening';
     const dateString = today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
     const pendingTasks = [
@@ -25,8 +27,8 @@ const DashboardHome = () => {
     ];
 
     const attendanceData = [
-        { name: 'Present', value: 92, color: '#4ade80' },
-        { name: 'Absent', value: 8, color: '#f87171' }
+        { name: 'Present', value: 92, color: 'oklch(62% 0.15 155)' },
+        { name: 'Absent', value: 8, color: 'oklch(58% 0.16 25)' }
     ];
 
     const weeklyStudy = [
@@ -50,16 +52,34 @@ const DashboardHome = () => {
         upcomingFees: '₹15,000 due by June 10',
     };
 
+    const chartTooltipStyle = {
+        background: 'var(--bg-tertiary)',
+        border: '1px solid var(--border-color)',
+        borderRadius: '10px',
+        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+        fontSize: '0.85rem'
+    };
+
     return (
         <div className="dashboard-home-container">
-            {/* Welcome Section - no card box, just text */}
-            <div className="dh-welcome">
+            {/* Welcome Section */}
+            <div className="dh-welcome animate-enter">
                 <div>
                     <h2 className="dh-greeting">
-                        {isTeacher ? `Welcome back, ${user?.name || 'Teacher'}!` : parentView ? `${childOverview.name}'s Overview` : 'Welcome back, Student!'}
+                        {isTeacher
+                            ? `${greeting}, ${user?.name || 'Teacher'}`
+                            : parentView
+                                ? `${childOverview.name}'s Overview`
+                                : `${greeting}, ${user?.name || 'Student'}`
+                        }
                     </h2>
                     <p className="dh-subtitle">
-                        {isTeacher ? 'Your centralized portal for class management and analytics.' : parentView ? childOverview.grade : 'Your centralized hub for academic excellence.'}
+                        {isTeacher
+                            ? 'Your centralized portal for class management and analytics.'
+                            : parentView
+                                ? childOverview.grade
+                                : 'Your centralized hub for academic excellence.'
+                        }
                     </p>
                 </div>
                 <div className="dh-welcome-right">
@@ -70,27 +90,27 @@ const DashboardHome = () => {
                 </div>
             </div>
 
-            {/* Thin Divider */}
+            {/* Divider */}
             <div className="dh-divider" />
 
             {!parentView && !isTeacher ? (
                 <>
-                    {/* 4 Stat Cards Row */}
+                    {/* Student Stats Row */}
                     <div className="dh-stats-row">
-                        <div className="dh-stat-card">
-                            <div className="dh-stat-icon" style={{ background: 'rgba(251,146,60,0.15)' }}>
-                                <TrendingUp size={22} color="#fb923c" />
+                        <div className="dh-stat-card animate-enter delay-100">
+                            <div className="dh-stat-icon" style={{ background: 'oklch(78% 0.16 75 / 0.12)' }}>
+                                <Flame size={22} color="oklch(72% 0.16 65)" />
                             </div>
                             <div className="dh-stat-body">
                                 <span className="dh-stat-label">STUDY STREAK</span>
-                                <span className="dh-stat-value">12 Days <span className="fire-emoji">🔥</span></span>
+                                <span className="dh-stat-value">12 Days</span>
                                 <span className="dh-stat-sub">Keep it up!</span>
                             </div>
                         </div>
 
-                        <div className="dh-stat-card" style={{ cursor: 'pointer' }} onClick={() => navigate('/dashboard/homework')}>
-                            <div className="dh-stat-icon" style={{ background: 'rgba(96,165,250,0.15)' }}>
-                                <AlertCircle size={22} color="#60a5fa" />
+                        <div className="dh-stat-card animate-enter delay-200" style={{ cursor: 'pointer' }} onClick={() => navigate('/dashboard/homework')}>
+                            <div className="dh-stat-icon" style={{ background: 'oklch(55% 0.10 240 / 0.12)' }}>
+                                <AlertCircle size={22} color="oklch(55% 0.10 240)" />
                             </div>
                             <div className="dh-stat-body">
                                 <span className="dh-stat-label">TASKS PENDING</span>
@@ -99,9 +119,9 @@ const DashboardHome = () => {
                             </div>
                         </div>
 
-                        <div className="dh-stat-card" style={{ cursor: 'pointer' }} onClick={() => navigate('/dashboard/notices')}>
-                            <div className="dh-stat-icon" style={{ background: 'rgba(74,222,128,0.15)' }}>
-                                <Clock size={22} color="#4ade80" />
+                        <div className="dh-stat-card animate-enter delay-300" style={{ cursor: 'pointer' }} onClick={() => navigate('/dashboard/notices')}>
+                            <div className="dh-stat-icon" style={{ background: 'oklch(62% 0.15 155 / 0.12)' }}>
+                                <Clock size={22} color="oklch(62% 0.15 155)" />
                             </div>
                             <div className="dh-stat-body">
                                 <span className="dh-stat-label">NEXT EVENT</span>
@@ -109,29 +129,28 @@ const DashboardHome = () => {
                                 <span className="dh-stat-sub">May 15, 2026</span>
                             </div>
                         </div>
-
                     </div>
 
                     {/* AI Study Goal Banner */}
-                    <div className="dh-roadmap-banner" style={{ cursor: 'pointer' }} onClick={() => navigate('/dashboard/prep-box')}>
+                    <div className="dh-roadmap-banner animate-enter delay-300" style={{ cursor: 'pointer' }} onClick={() => navigate('/dashboard/prep-box')}>
                         <div className="dh-roadmap-left">
                             <div className="dh-roadmap-icon">
-                                <Target size={28} color="#a78bfa" />
+                                <Target size={24} />
                             </div>
                             <div>
                                 <h3>AI Study Goal: Mastering Calculus</h3>
                                 <p>You have 2 topics left to revise for your upcoming 2024 Exam.</p>
                             </div>
                         </div>
-                        <button className="dh-roadmap-btn" onClick={(e) => { e.stopPropagation(); navigate('/dashboard/prep-box'); }}>RESUME ROADMAP</button>
+                        <button className="dh-roadmap-btn" onClick={(e) => { e.stopPropagation(); navigate('/dashboard/prep-box'); }}>Resume Roadmap</button>
                     </div>
 
                     {/* Pending Tasks */}
-                    <div className="dh-section-title">Pending Tasks</div>
-                    <div className="dh-tasks-card">
+                    <div className="dh-section-title animate-enter delay-400">Pending Tasks</div>
+                    <div className="dh-tasks-card animate-enter delay-400">
                         {pendingTasks.map(task => (
                             <div key={task.id} className="dh-task-item">
-                                <div className={`task-priority-dot ${task.priority}`} />
+                                <div className={`task-priority-bar ${task.priority}`} />
                                 <div className="task-info">
                                     <span className="task-title">{task.title}</span>
                                     <span className="task-due">
@@ -144,7 +163,7 @@ const DashboardHome = () => {
 
                     {/* Charts Row */}
                     <div className="dh-charts-row">
-                        <div className="dh-chart-card">
+                        <div className="dh-chart-card animate-enter delay-400">
                             <h3>Overall Attendance</h3>
                             <div className="chart-wrapper">
                                 <ResponsiveContainer width="100%" height={200}>
@@ -154,7 +173,7 @@ const DashboardHome = () => {
                                                 <Cell key={`cell-${index}`} fill={entry.color} />
                                             ))}
                                         </Pie>
-                                        <Tooltip contentStyle={{ background: '#1a1a1a', border: '1px solid #333', borderRadius: '8px' }} />
+                                        <Tooltip contentStyle={chartTooltipStyle} />
                                     </PieChart>
                                 </ResponsiveContainer>
                                 <div className="chart-center-text">
@@ -164,16 +183,16 @@ const DashboardHome = () => {
                             </div>
                         </div>
 
-                        <div className="dh-chart-card dh-wide-chart">
+                        <div className="dh-chart-card dh-wide-chart animate-enter delay-500">
                             <h3>Study Hours This Week</h3>
                             <div className="chart-wrapper bar-chart-wrapper">
                                 <ResponsiveContainer width="100%" height={200}>
                                     <BarChart data={weeklyStudy} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#222" />
-                                        <XAxis dataKey="day" tick={{ fill: '#666' }} axisLine={false} tickLine={false} />
-                                        <YAxis tick={{ fill: '#666' }} axisLine={false} tickLine={false} />
-                                        <Tooltip contentStyle={{ background: '#1a1a1a', border: '1px solid #333', borderRadius: '8px' }} itemStyle={{ color: '#fff' }} />
-                                        <Bar dataKey="hours" fill="#a78bfa" radius={[4, 4, 0, 0]} barSize={32} />
+                                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-subtle)" />
+                                        <XAxis dataKey="day" tick={{ fill: 'var(--text-tertiary)', fontSize: 12 }} axisLine={false} tickLine={false} />
+                                        <YAxis tick={{ fill: 'var(--text-tertiary)', fontSize: 12 }} axisLine={false} tickLine={false} />
+                                        <Tooltip contentStyle={chartTooltipStyle} />
+                                        <Bar dataKey="hours" fill="var(--color-primary)" radius={[6, 6, 0, 0]} barSize={28} />
                                     </BarChart>
                                 </ResponsiveContainer>
                             </div>
@@ -184,9 +203,9 @@ const DashboardHome = () => {
                 <>
                     {/* Teacher Stats Row */}
                     <div className="dh-stats-row">
-                        <div className="dh-stat-card">
-                            <div className="dh-stat-icon" style={{ background: 'rgba(255,199,44,0.15)' }}>
-                                <TrendingUp size={22} color="#FFC72C" />
+                        <div className="dh-stat-card animate-enter delay-100">
+                            <div className="dh-stat-icon" style={{ background: 'oklch(78% 0.16 75 / 0.12)' }}>
+                                <TrendingUp size={22} color="oklch(72% 0.16 65)" />
                             </div>
                             <div className="dh-stat-body">
                                 <span className="dh-stat-label">CLASS AVG GRADE</span>
@@ -195,9 +214,9 @@ const DashboardHome = () => {
                             </div>
                         </div>
 
-                        <div className="dh-stat-card" style={{ cursor: 'pointer' }} onClick={() => navigate('/dashboard/attendance')}>
-                            <div className="dh-stat-icon" style={{ background: 'rgba(74,222,128,0.15)' }}>
-                                <Calendar size={22} color="#4ade80" />
+                        <div className="dh-stat-card animate-enter delay-200" style={{ cursor: 'pointer' }} onClick={() => navigate('/dashboard/attendance')}>
+                            <div className="dh-stat-icon" style={{ background: 'oklch(62% 0.15 155 / 0.12)' }}>
+                                <Calendar size={22} color="oklch(62% 0.15 155)" />
                             </div>
                             <div className="dh-stat-body">
                                 <span className="dh-stat-label">OVERALL ATTENDANCE</span>
@@ -206,9 +225,9 @@ const DashboardHome = () => {
                             </div>
                         </div>
 
-                        <div className="dh-stat-card" style={{ cursor: 'pointer' }} onClick={() => navigate('/dashboard/homework')}>
-                            <div className="dh-stat-icon" style={{ background: 'rgba(96,165,250,0.15)' }}>
-                                <AlertCircle size={22} color="#60a5fa" />
+                        <div className="dh-stat-card animate-enter delay-300" style={{ cursor: 'pointer' }} onClick={() => navigate('/dashboard/homework')}>
+                            <div className="dh-stat-icon" style={{ background: 'oklch(55% 0.10 240 / 0.12)' }}>
+                                <AlertCircle size={22} color="oklch(55% 0.10 240)" />
                             </div>
                             <div className="dh-stat-body">
                                 <span className="dh-stat-label">NEEDS GRADING</span>
@@ -218,49 +237,45 @@ const DashboardHome = () => {
                         </div>
                     </div>
 
-                    {/* Action Required Ticker */}
-                    <div className="dh-roadmap-banner" style={{ cursor: 'pointer', borderLeft: '4px solid #FFC72C' }} onClick={() => navigate('/dashboard/doubts')}>
+                    {/* Action Required */}
+                    <div className="dh-roadmap-banner dh-banner-warning animate-enter delay-300" style={{ cursor: 'pointer' }} onClick={() => navigate('/dashboard/doubts')}>
                         <div className="dh-roadmap-left">
-                            <div className="dh-roadmap-icon">
-                                <AlertCircle size={28} color="#FFC72C" />
+                            <div className="dh-roadmap-icon dh-icon-warning">
+                                <AlertCircle size={24} />
                             </div>
                             <div>
-                                <h3 style={{ color: '#FFC72C' }}>Action Required: 5 Unanswered Doubts</h3>
+                                <h3>Action Required: 5 Unanswered Doubts</h3>
                                 <p>Calculus integration doubts pending from Section B.</p>
                             </div>
                         </div>
-                        <button className="dh-roadmap-btn" style={{ background: '#FFC72C', color: '#000', fontWeight: 'bold' }} onClick={(e) => { e.stopPropagation(); navigate('/dashboard/doubts'); }}>RESOLVE NOW</button>
+                        <button className="dh-roadmap-btn dh-btn-warning" onClick={(e) => { e.stopPropagation(); navigate('/dashboard/doubts'); }}>Resolve Now</button>
                     </div>
 
                     {/* Today's Schedule */}
-                    <div className="dh-section-title">Today's Schedule</div>
-                    <div className="dh-tasks-card">
-                        <div className="dh-task-item" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                                <div className="task-priority-dot high" />
+                    <div className="dh-section-title animate-enter delay-400">Today's Schedule</div>
+                    <div className="dh-tasks-card animate-enter delay-400">
+                        <div className="dh-task-item dh-task-with-action">
+                            <div className="dh-task-left">
+                                <div className="task-priority-bar high" />
                                 <div className="task-info">
                                     <span className="task-title">10:00 AM - Physics (Section A)</span>
                                     <span className="task-due"><Clock size={12} /> Ongoing</span>
                                 </div>
                             </div>
-                            <button className="dh-roadmap-btn" style={{ background: '#FFC72C', color: '#000', padding: '8px 16px', fontSize: '12px', fontWeight: 'bold' }}>Start Live Class</button>
+                            <button className="dh-task-action-btn">Start Live Class</button>
                         </div>
                         <div className="dh-task-item">
-                            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                                <div className="task-priority-dot medium" />
-                                <div className="task-info">
-                                    <span className="task-title">1:30 PM - Advanced Mechanics (Section B)</span>
-                                    <span className="task-due"><Clock size={12} /> Upcoming</span>
-                                </div>
+                            <div className="task-priority-bar medium" />
+                            <div className="task-info">
+                                <span className="task-title">1:30 PM - Advanced Mechanics (Section B)</span>
+                                <span className="task-due"><Clock size={12} /> Upcoming</span>
                             </div>
                         </div>
                         <div className="dh-task-item">
-                            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                                <div className="task-priority-dot low" />
-                                <div className="task-info">
-                                    <span className="task-title">3:00 PM - Faculty Meeting</span>
-                                    <span className="task-due"><Clock size={12} /> Upcoming</span>
-                                </div>
+                            <div className="task-priority-bar low" />
+                            <div className="task-info">
+                                <span className="task-title">3:00 PM - Faculty Meeting</span>
+                                <span className="task-due"><Clock size={12} /> Upcoming</span>
                             </div>
                         </div>
                     </div>
@@ -269,8 +284,11 @@ const DashboardHome = () => {
                 /* Parent Overview */
                 <>
                     <div className="parent-overview-grid">
-                        <div className="dh-parent-card">
-                            <h3>📊 Academic Summary</h3>
+                        <div className="dh-parent-card animate-enter delay-100">
+                            <div className="parent-card-header">
+                                <BarChart2 size={20} />
+                                <h3>Academic Summary</h3>
+                            </div>
                             <div className="parent-stat-row">
                                 <span className="parent-label">Attendance</span>
                                 <span className="parent-val accent">{childOverview.attendance}</span>
@@ -284,14 +302,20 @@ const DashboardHome = () => {
                                 <span className="parent-val success">{childOverview.behavior}</span>
                             </div>
                         </div>
-                        <div className="dh-parent-card">
-                            <h3>📝 Teacher Remarks</h3>
+                        <div className="dh-parent-card animate-enter delay-200">
+                            <div className="parent-card-header">
+                                <FileText size={20} />
+                                <h3>Teacher Remarks</h3>
+                            </div>
                             <p className="remark-text">{childOverview.lastRemark}</p>
                         </div>
-                        <div className="dh-parent-card">
-                            <h3>💰 Fee Status</h3>
+                        <div className="dh-parent-card animate-enter delay-300">
+                            <div className="parent-card-header">
+                                <Wallet size={20} />
+                                <h3>Fee Status</h3>
+                            </div>
                             <p className="fee-text">{childOverview.upcomingFees}</p>
-                            <button className="dh-roadmap-btn" style={{ marginTop: '1rem' }}>Pay Now</button>
+                            <button className="dh-roadmap-btn" style={{ marginTop: 'var(--space-md)' }}>Pay Now</button>
                         </div>
                     </div>
                 </>

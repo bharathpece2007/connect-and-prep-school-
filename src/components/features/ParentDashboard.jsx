@@ -41,37 +41,45 @@ const ParentDashboard = () => {
         { id: 1, title: 'Semester 6 Tuition', amount: '₹45,000', status: 'Pending' }
     ];
 
+    const chartTooltipStyle = {
+        background: 'var(--bg-tertiary)',
+        border: '1px solid var(--border-color)',
+        borderRadius: '10px',
+        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+        fontSize: '0.85rem'
+    };
+
     return (
         <div className="parent-dashboard-container">
             <header className="parent-welcome">
-                <h1>Welcome Back, Parent! 👋</h1>
+                <h1>Welcome Back, Parent</h1>
                 <p>Track your child's progress and stay updated with school notices.</p>
             </header>
 
             <div className="summary-cards">
                 <div className="summary-card attendance">
-                    <div className="card-icon"><Activity size={24} color="#00ffcc" /></div>
+                    <div className="card-icon"><Activity size={24} /></div>
                     <div className="card-info">
                         <h3>{child.attendance}%</h3>
                         <p>Total Attendance</p>
                     </div>
                 </div>
                 <div className="summary-card homework">
-                    <div className="card-icon"><CheckCircle2 size={24} color="#a78bfa" /></div>
+                    <div className="card-icon"><CheckCircle2 size={24} /></div>
                     <div className="card-info">
                         <h3>{child.homeworkCompletion}%</h3>
                         <p>Homework Compliance</p>
                     </div>
                 </div>
                 <div className="summary-card behavior">
-                    <div className="card-icon"><TrendingUp size={24} color="#f472b6" /></div>
+                    <div className="card-icon"><TrendingUp size={24} /></div>
                     <div className="card-info">
                         <h3>{child.behavior}</h3>
                         <p>Weekly Behavior Status</p>
                     </div>
                 </div>
                 <div className="summary-card safety">
-                    <div className="card-icon"><ShieldAlert size={24} color="#fbbf24" /></div>
+                    <div className="card-icon"><ShieldAlert size={24} /></div>
                     <div className="card-info">
                         <h3>Safe</h3>
                         <p>Online Presence</p>
@@ -89,20 +97,20 @@ const ParentDashboard = () => {
                     <div className="chart-container" style={{ height: '250px', width: '100%', marginTop: '1rem' }}>
                         <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={child.cgpaTrends}>
-                                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
-                                <XAxis dataKey="sem" stroke="#94a3b8" />
-                                <YAxis domain={[0, 10]} stroke="#94a3b8" />
+                                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
+                                <XAxis dataKey="sem" stroke="var(--text-tertiary)" />
+                                <YAxis domain={[0, 10]} stroke="var(--text-tertiary)" />
                                 <Tooltip 
-                                    contentStyle={{ background: '#1e293b', border: '1px solid #334155', borderRadius: '8px' }}
-                                    itemStyle={{ color: '#00ffcc' }}
+                                    contentStyle={chartTooltipStyle}
+                                    itemStyle={{ color: 'var(--color-primary)' }}
                                 />
                                 <Line 
                                     type="monotone" 
                                     dataKey="gpa" 
-                                    stroke="#00ffcc" 
+                                    stroke="var(--color-primary)" 
                                     strokeWidth={3} 
-                                    dot={{ fill: '#00ffcc', r: 6 }} 
-                                    activeDot={{ r: 8, stroke: '#fff' }} 
+                                    dot={{ fill: 'var(--color-primary)', r: 6 }} 
+                                    activeDot={{ r: 8, stroke: 'var(--text-primary)' }} 
                                 />
                             </LineChart>
                         </ResponsiveContainer>

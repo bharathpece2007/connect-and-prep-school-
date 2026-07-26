@@ -18,6 +18,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Impeccable (design skills - local only)
+impeccable/
+
 # Misc junk
 tatus*
 next-app/
