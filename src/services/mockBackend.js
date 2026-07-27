@@ -9,82 +9,76 @@ export const mockBackend = {
     schoolSubjects: ['Mathematics', 'Science', 'Social Studies', 'English', 'Computer Science', 'Art', 'Physical Education'],
 
     // Hierarchical Data for Dropdowns
-    years: ['2024', '2023', '2022', '2021'],
-    colleges: ['RV College', 'BMS College', 'PES University', 'MSRIT'],
-    subjects: ['Mathematics', 'Physics', 'Chemistry', 'Electronics', 'Computer Science', 'Kannada', 'Comm Skills', 'Mechanical'],
-    examTypes: ['Internal 1', 'Internal 2', 'Internal 3', 'Semester End Exam', 'Quiz'],
+    years: ['2026', '2025', '2024'],
+    colleges: ['Greenwood High', 'St. Joseph School', 'Delhi Public School', 'National Public School'],
+    subjects: ['Mathematics', 'Science', 'Social Studies', 'English', 'Computer Science', 'Kannada'],
+    examTypes: ['Unit Test 1', 'Mid-Term Exam', 'Unit Test 2', 'Final Term Exam'],
 
     // Question Papers Database
     questionPapers: [
-        { id: 1, year: '2024', college: 'RV College', subject: 'Mathematics', type: 'Internal 1', file: 'math_ia1_2024.pdf' },
-        { id: 2, year: '2023', college: 'BMS College', subject: 'Physics', type: 'Semester End Exam', file: 'phy_sem_2023.pdf' },
+        { id: 1, year: '2026', college: 'Greenwood High', subject: 'Mathematics', type: 'Unit Test 1', file: 'math_ut1_2026.pdf' },
+        { id: 2, year: '2025', college: 'St. Joseph School', subject: 'Science', type: 'Mid-Term Exam', file: 'sci_mid_2025.pdf' },
     ],
 
     // PYQs Database
     pyqs: [
-        { id: 1, question: "Derive Euler's Equation of Motion", subject: "Mechanical", yearsAsked: [2018, 2021, 2023] },
-        { id: 2, question: "Explain Heisenberg's Uncertainty Principle", subject: "Physics", yearsAsked: [2019, 2022] },
-        { id: 3, question: "Prove Divergence Theorem", subject: "Mathematics", yearsAsked: [2020, 2023, 2024] },
+        { id: 1, question: "Prove Pythagoras Theorem for right-angled triangles", subject: "Mathematics", yearsAsked: [2022, 2024, 2025] },
+        { id: 2, question: "Explain the process of Photosynthesis with a labeled diagram", subject: "Science", yearsAsked: [2021, 2023, 2025] },
+        { id: 3, question: "Describe the main causes of the Indian Independence Movement of 1857", subject: "Social Studies", yearsAsked: [2020, 2023, 2024] },
     ],
 
     // Study Materials (Notes)
     studyMaterials: [
         { id: 1, title: 'Mathematics — Calculus & Algebra Notes', type: 'PDF', author: 'Dr. Anita Roy', category: 'Teacher Note', verifiedBy: 'HOD Math' },
-        { id: 2, title: 'Physics — Mechanics & Electromagnetism Mindmap', type: 'Image', author: 'Rank 1 Student', category: 'Best Student Note', verifiedBy: 'Prof. Vikram Shah' },
-        { id: 3, title: 'Chemistry — Organic & Inorganic Revision Notes', type: 'PDF', author: 'Dr. Meera Sen', category: 'Teacher Note', verifiedBy: 'HOD Chemistry' },
-        { id: 4, title: 'Computer Science — Data Structures & Algorithms', type: 'PDF', author: 'Er. Rajesh Kumar', category: 'Best Student Note', verifiedBy: 'Prof. Alan' },
-        { id: 5, title: 'Biology — Cell Biology & Genetics Summary', type: 'PDF', author: 'Dr. Sunita Rao', category: 'Teacher Note', verifiedBy: 'HOD Bio' },
-        { id: 6, title: 'English Literature — Poem & Grammar Analysis', type: 'PDF', author: 'Prof. David Vance', category: 'Best Student Note', verifiedBy: 'Dr. Meera Sen' },
+        { id: 2, title: 'Physics — Mechanics & Optics Summary', type: 'Image', author: 'Rank 1 Student', category: 'Best Student Note', verifiedBy: 'Prof. Vikram Shah' },
+        { id: 3, title: 'Chemistry — Acids, Bases & Salts Revision', type: 'PDF', author: 'Dr. Meera Sen', category: 'Teacher Note', verifiedBy: 'HOD Science' },
+        { id: 4, title: 'Computer Science — HTML & CSS Fundamentals', type: 'PDF', author: 'Er. Rajesh Kumar', category: 'Best Student Note', verifiedBy: 'Prof. Alan' },
+        { id: 5, title: 'Biology — Life Processes & Genetics Notes', type: 'PDF', author: 'Dr. Sunita Rao', category: 'Teacher Note', verifiedBy: 'HOD Bio' },
+        { id: 6, title: 'English Literature — Poem Analysis & Essays', type: 'PDF', author: 'Prof. David Vance', category: 'Best Student Note', verifiedBy: 'Dr. Meera Sen' },
     ],
 
     // Group Study
     studyGroups: [
-        { id: 1, name: 'Late Night Coders', members: 12, topic: 'Programming', venue: 'Library Discussion Room 2', time: '8:00 PM', host: 'Alex' },
-        { id: 2, name: 'Physics Phenoms', members: 5, topic: 'Physics', venue: 'Student Lounge', time: '5:30 PM', host: 'Sam' },
+        { id: 1, name: 'Math Quiz Prep', members: 12, topic: 'Mathematics', venue: 'Library Study Room A', time: '5:00 PM', host: 'Alex' },
+        { id: 2, name: 'Science Wizards', members: 8, topic: 'Science', venue: 'Science Lab 2', time: '4:30 PM', host: 'Sam' },
     ],
 
-    // Study Marathons (New)
+    // Study Marathons
     marathons: [
-        { id: 1, topic: 'Calculus Marathon', venue: 'Main Auditorium', duration: '3 Hours', host: 'Prof. David', date: '2024-03-30', status: 'Upcoming', canRegister: true },
-        { id: 2, topic: 'Full Stack Dev Sprint', venue: 'Computer Lab 1', duration: '5 Hours', host: 'Coding Club', date: '2024-03-25', status: 'Completed', testAvailable: true, userScore: 85 },
+        { id: 1, topic: 'Mathematics Board Prep Sprint', venue: 'School Auditorium', duration: '3 Hours', host: 'Dr. Anita Roy', date: '2026-08-10', status: 'Upcoming', canRegister: true },
+        { id: 2, topic: 'Science Olympiad Quiz Sprint', venue: 'Science Lab 1', duration: '2 Hours', host: 'Science Club', date: '2026-07-20', status: 'Completed', testAvailable: true, userScore: 92 },
     ],
-
 
     // Peer to Peer Tutoring Schedule
     p2pSchedule: [
-        { id: 1, tutor: 'Sarah (Sem 5)', topic: 'Thermodynamics Basics', time: '2024-03-25 14:00', venue: 'Room 303', studentsRegistered: 5 },
-        { id: 2, tutor: 'Mike (Sem 7)', topic: 'React JS Fundamentals', time: '2024-03-26 16:00', venue: 'Lab 2', studentsRegistered: 12 },
+        { id: 1, tutor: 'Sarah (Grade 10)', topic: 'Algebra Quadratic Formula', time: '2026-08-01 16:00', venue: 'Library Room 3', studentsRegistered: 5 },
+        { id: 2, tutor: 'Mike (Grade 10)', topic: 'Physics Optics Ray Diagrams', time: '2026-08-02 16:30', venue: 'Lab 2', studentsRegistered: 8 },
     ],
 
     attendance: {
         present: 88,
         total: 120,
         history: [
-            { date: '2024-03-22', status: 'Present' },
-            { date: '2024-03-21', status: 'Present' },
-            { date: '2024-03-20', status: 'Absent' },
+            { date: '2026-07-24', status: 'Present' },
+            { date: '2026-07-23', status: 'Present' },
+            { date: '2026-07-22', status: 'Absent' },
         ],
-        // New Data for Redesign
-        curriculums: ['2021 SCHEME', '2022 SCHEME'],
-        terms: ['1', '2', '3', '4', '5', '6', '7', '8'],
+        curriculums: ['CBSE 2026', 'ICSE 2026', 'State Board'],
+        terms: ['Term 1', 'Term 2'],
         courseSummary: [
-            { course: '1BEECT103 - Elements of Electronics Engineering', present: 42, total: 50, percentage: 84 },
-            { course: '1BIMEK105 - Introduction to Mechanical Engineering', present: 45, total: 50, percentage: 90 },
-            { course: '1BEECTL107 - Elements of Electronics Engineering Lab', present: 15, total: 15, percentage: 100 },
-            { course: '1BENGK108 - Communication Skills - I', present: 18, total: 30, percentage: 60 },
-            { course: '1BDTTK109 - Design Thinking and Tinkering Lab', present: 14, total: 15, percentage: 93 },
-            { course: '1BCHEE102 - Applied Chemistry for EEE Stream', present: 38, total: 50, percentage: 76 },
-            { course: '1BAIAK104 - Introduction to AI & its Applications', present: 48, total: 50, percentage: 96 },
-            { course: '1BCHEEL106 - Applied Chemistry Lab for EEE Stream', present: 15, total: 15, percentage: 100 },
-            { course: '1BKSKK110 - Samskruthika Kannada', present: 20, total: 20, percentage: 100 },
-            { course: '1BMATE101 - Applied Mathematics - I for EE Stream', present: 40, total: 50, percentage: 80 },
+            { course: 'MATH101 - Mathematics (Algebra & Geometry)', present: 45, total: 50, percentage: 90 },
+            { course: 'SCI102 - General Science (Physics & Chemistry)', present: 44, total: 50, percentage: 88 },
+            { course: 'SST103 - Social Studies (History & Civics)', present: 42, total: 50, percentage: 84 },
+            { course: 'ENG104 - English Literature & Grammar', present: 46, total: 50, percentage: 92 },
+            { course: 'CS105 - Computer Science (Web & Digital Basics)', present: 48, total: 50, percentage: 96 },
+            { course: 'KAN106 - Regional Language (Kannada)', present: 45, total: 50, percentage: 90 },
         ],
         daywise: [
-            { course: '1BMATE101 - Applied Mathematics', date: '22/03/2024', status: 'Present', docStatus: 'Verified' },
-            { course: '1BCHEE102 - Applied Chemistry', date: '22/03/2024', status: 'Present', docStatus: 'Verified' },
-            { course: '1BEECT103 - Elements of Electronics', date: '21/03/2024', status: 'Absent', docStatus: 'Pending' },
-            { course: '1BAIAK104 - Introduction to AI', date: '21/03/2024', status: 'Present', docStatus: 'Verified' },
-            { course: '1BIMEK105 - Mechanical Engg', date: '20/03/2024', status: 'Present', docStatus: 'Verified' },
+            { course: 'MATH101 - Mathematics', date: '25/07/2026', status: 'Present', docStatus: 'Verified' },
+            { course: 'SCI102 - Science', date: '25/07/2026', status: 'Present', docStatus: 'Verified' },
+            { course: 'SST103 - Social Studies', date: '24/07/2026', status: 'Absent', docStatus: 'Pending' },
+            { course: 'ENG104 - English', date: '24/07/2026', status: 'Present', docStatus: 'Verified' },
+            { course: 'CS105 - Computer Science', date: '23/07/2026', status: 'Present', docStatus: 'Verified' },
         ],
         daily: [
             { date: '22/03/2024', day: 'Friday', status: 'Present', overallPercentage: 88.5 },

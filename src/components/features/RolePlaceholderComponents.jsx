@@ -34,10 +34,11 @@ export const StudentOverview = () => (
 
 export const StudentCourses = () => {
   const [courses] = useState([
-    { id: 1, title: 'Mathematics - Calculus III', instructor: 'Dr. Anita Roy', progress: 78, code: 'MATH301', color: '#FFD600', modules: 12 },
-    { id: 2, title: 'Physics - Quantum Mechanics', instructor: 'Prof. Vikram Shah', progress: 62, code: 'PHYS204', color: '#10B981', modules: 10 },
-    { id: 3, title: 'Computer Science - Data Structures', instructor: 'Er. Rajesh Kumar', progress: 91, code: 'CS201', color: '#3B82F6', modules: 14 },
-    { id: 4, title: 'English Literature & Composition', instructor: 'Dr. Meera Sen', progress: 85, code: 'ENG102', color: '#EC4899', modules: 8 },
+    { id: 1, title: 'Class 10 Mathematics — Algebra & Geometry', instructor: 'Dr. Anita Roy', progress: 85, code: 'MATH10', color: '#FFD600', modules: 12 },
+    { id: 2, title: 'General Science — Physics & Chemistry', instructor: 'Prof. Vikram Shah', progress: 72, code: 'SCI10', color: '#10B981', modules: 14 },
+    { id: 3, title: 'Social Studies — History & Civics', instructor: 'Mr. Khan', progress: 90, code: 'SST10', color: '#3B82F6', modules: 10 },
+    { id: 4, title: 'English Literature & Grammar', instructor: 'Dr. Meera Sen', progress: 88, code: 'ENG10', color: '#EC4899', modules: 8 },
+    { id: 5, title: 'Computer Science — Web & Digital Basics', instructor: 'Er. Rajesh Kumar', progress: 94, code: 'CS10', color: '#A78BFA', modules: 10 },
   ]);
 
   return (
