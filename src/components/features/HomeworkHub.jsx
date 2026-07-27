@@ -7,16 +7,16 @@ const HomeworkHub = () => {
     const fileInputRef = useRef(null);
     const [activeAssignmentId, setActiveAssignmentId] = useState(null);
     const [assignments, setAssignments] = useState([
-        { id: 1, subject: 'Mathematics', title: 'Chapter 7 - Quadratic Equations Ex 4.2', due: 'May 16, 2026', status: 'assigned', color: '#FFC229' },
-        { id: 2, subject: 'Science', title: 'Plant Cell Diagram & Labeling', due: 'May 17, 2026', status: 'submitted', color: '#4ade80' },
-        { id: 3, subject: 'English', title: 'French Revolution Essay - 800 words', due: 'May 18, 2026', status: 'revision', color: '#f87171' },
-        { id: 4, subject: 'Mathematics', title: 'Trigonometry Worksheet Set B', due: 'May 20, 2026', status: 'assigned', color: '#FFC229' },
-        { id: 5, subject: 'Science', title: 'Chemistry Lab Report - Acids & Bases', due: 'May 25, 2026', status: 'assigned', color: '#4ade80' },
-        { id: 6, subject: 'English', title: 'Shakespeare Sonnet Analysis', due: 'May 26, 2026', status: 'submitted', color: '#f87171' },
-        { id: 7, subject: 'History', title: 'World War II Timeline', due: 'May 18, 2026', status: 'assigned', color: '#60a5fa' },
-        { id: 8, subject: 'Computer Science', title: 'React Hooks Implementation', due: 'May 19, 2026', status: 'assigned', color: '#c084fc' },
-        { id: 9, subject: 'Art', title: 'Still Life Sketch', due: 'May 22, 2026', status: 'submitted', color: '#fb923c' },
-        { id: 10, subject: 'Physics', title: 'Kinematics Problems', due: 'May 17, 2026', status: 'revision', color: '#34d399' },
+        { id: 1, subject: 'Mathematics', title: 'Chapter 7 - Quadratic Equations Ex 4.2', due: 'Jul 28, 2026', status: 'assigned', color: '#FFC229' },
+        { id: 2, subject: 'Science', title: 'Plant Cell Diagram & Labeling', due: 'Jul 29, 2026', status: 'submitted', color: '#4ade80' },
+        { id: 3, subject: 'English', title: 'Essay Writing - Environmental Conservation', due: 'Jul 30, 2026', status: 'revision', color: '#f87171' },
+        { id: 4, subject: 'Mathematics', title: 'Trigonometry Worksheet Set B', due: 'Aug 02, 2026', status: 'assigned', color: '#FFC229' },
+        { id: 5, subject: 'Science', title: 'Chemistry Lab Record - Acids & Bases', due: 'Aug 05, 2026', status: 'assigned', color: '#4ade80' },
+        { id: 6, subject: 'English', title: 'Poem Comprehension & Grammar Worksheet', due: 'Aug 06, 2026', status: 'submitted', color: '#f87171' },
+        { id: 7, subject: 'Social Studies', title: 'Indian Independence Movement Timeline', due: 'Jul 31, 2026', status: 'assigned', color: '#60a5fa' },
+        { id: 8, subject: 'Computer Science', title: 'HTML & CSS Basic Web Page Exercise', due: 'Aug 01, 2026', status: 'assigned', color: '#c084fc' },
+        { id: 9, subject: 'Art', title: 'Pencil Sketch - Still Life Composition', due: 'Aug 04, 2026', status: 'submitted', color: '#fb923c' },
+        { id: 10, subject: 'Physics', title: 'Laws of Motion Numerical Problems', due: 'Jul 29, 2026', status: 'revision', color: '#34d399' },
     ]);
 
     const triggerFileInput = (id) => {

@@ -11,39 +11,39 @@ const NoticeBoard = () => {
 
     const notices = [
         {
-            id: 1, type: 'announcement', date: 'May 15, 2026',
-            title: 'Annual Day Celebration',
-            content: 'The Annual Day celebration will be held on May 28th, 2026 at the School Auditorium. All parents are cordially invited. Students participating in cultural programs must attend rehearsals from May 20th onwards.',
+            id: 1, type: 'announcement', date: 'Jul 27, 2026',
+            title: 'Independence Day Celebration Rehearsals',
+            content: 'Preparation for Independence Day celebrations will begin from August 1st. Students participating in the parade, choir, or cultural programs must attend practice sessions after period 6.',
             requiresSignature: true, urgent: false
         },
         {
-            id: 2, type: 'holiday', date: 'May 12, 2026',
-            title: 'Summer Vacation Notice',
-            content: 'School will remain closed for summer vacation from June 1st to June 30th, 2026. School reopens on July 1st. Summer homework packets will be distributed on May 25th.',
+            id: 2, type: 'holiday', date: 'Jul 25, 2026',
+            title: 'Upcoming Public Holiday Notice',
+            content: 'School will remain closed on August 15th for Independence Day. Flag hoisting ceremony will take place at 8:00 AM. Attendance for Class 9 and 10 students is mandatory.',
             requiresSignature: false, urgent: false
         },
         {
-            id: 3, type: 'event', date: 'May 10, 2026',
-            title: 'Field Trip to Science Museum',
-            content: 'A field trip to the Regional Science Museum is planned for May 22nd for Classes 7-9. Permission slips must be signed and returned by May 18th. Bus fee: ₹200. Lunch will be provided.',
+            id: 3, type: 'event', date: 'Jul 24, 2026',
+            title: 'Inter-House Science Exhibition 2026',
+            content: 'The Inter-House Science Exhibition is scheduled for August 10th. Students must submit project proposals to their respective science teachers by August 2nd. Permission slip required.',
             requiresSignature: true, urgent: true
         },
         {
-            id: 4, type: 'announcement', date: 'May 8, 2026',
-            title: 'PTM Meeting - May 2026',
-            content: 'Parent Teacher Meeting for all sections is scheduled for May 17th, Saturday, from 10:00 AM to 1:00 PM. Please bring the student diary. Report cards will be shared.',
+            id: 4, type: 'announcement', date: 'Jul 22, 2026',
+            title: 'Parent Teacher Meeting (PTM) - Term 1',
+            content: 'Term 1 PTM is scheduled for August 8th, Saturday, from 9:30 AM to 12:30 PM. Parents can discuss mid-term performance and review homework progress.',
             requiresSignature: false, urgent: false
         },
         {
-            id: 5, type: 'event', date: 'May 5, 2026',
-            title: 'Inter-School Sports Competition',
-            content: 'Selected students will represent our school at the Inter-School Athletics Meet on May 24th. Practice sessions begin from May 12th. Students must carry their sports kit daily.',
+            id: 5, type: 'event', date: 'Jul 20, 2026',
+            title: 'District School Athletics Competition',
+            content: 'Selected sports team members will represent the school at the District Sports Complex on August 12th. Practice sessions daily from 4:00 PM to 5:30 PM.',
             requiresSignature: true, urgent: false
         },
         {
-            id: 6, type: 'announcement', date: 'May 2, 2026',
-            title: 'Updated School Uniform Policy',
-            content: 'Starting from the new academic session (July 2026), all students must wear the updated school uniform with the new crest. Orders can be placed at the school store before May 30th.',
+            id: 6, type: 'announcement', date: 'Jul 18, 2026',
+            title: 'First Term Examination Timetable Released',
+            content: 'First Term Examinations will commence from September 1st, 2026. The detailed subject-wise timetable and syllabus coverage sheet has been posted on the student dashboard.',
             requiresSignature: true, urgent: false
         },
     ];

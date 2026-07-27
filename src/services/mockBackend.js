@@ -29,10 +29,12 @@ export const mockBackend = {
 
     // Study Materials (Notes)
     studyMaterials: [
-        { id: 1, title: 'Calculus Complete Notes', type: 'PDF', author: 'Prof. Smith', category: 'Teacher Note', verifiedBy: 'HOD' },
-        { id: 2, title: 'Physics Mindmap - Unit 1', type: 'Image', author: 'Rank 1 Student', category: 'Best Student Note', verifiedBy: 'Prof. Jones' },
-        { id: 3, title: 'Chemistry Short Notes', type: 'PDF', author: 'Dr. White', category: 'Teacher Note', verifiedBy: 'Self' },
-        { id: 4, title: 'Data Structures Cheat Sheet', type: 'PDF', author: 'Student Club', category: 'Best Student Note', verifiedBy: 'Prof. Alan' },
+        { id: 1, title: 'Mathematics — Calculus & Algebra Notes', type: 'PDF', author: 'Dr. Anita Roy', category: 'Teacher Note', verifiedBy: 'HOD Math' },
+        { id: 2, title: 'Physics — Mechanics & Electromagnetism Mindmap', type: 'Image', author: 'Rank 1 Student', category: 'Best Student Note', verifiedBy: 'Prof. Vikram Shah' },
+        { id: 3, title: 'Chemistry — Organic & Inorganic Revision Notes', type: 'PDF', author: 'Dr. Meera Sen', category: 'Teacher Note', verifiedBy: 'HOD Chemistry' },
+        { id: 4, title: 'Computer Science — Data Structures & Algorithms', type: 'PDF', author: 'Er. Rajesh Kumar', category: 'Best Student Note', verifiedBy: 'Prof. Alan' },
+        { id: 5, title: 'Biology — Cell Biology & Genetics Summary', type: 'PDF', author: 'Dr. Sunita Rao', category: 'Teacher Note', verifiedBy: 'HOD Bio' },
+        { id: 6, title: 'English Literature — Poem & Grammar Analysis', type: 'PDF', author: 'Prof. David Vance', category: 'Best Student Note', verifiedBy: 'Dr. Meera Sen' },
     ],
 
     // Group Study
