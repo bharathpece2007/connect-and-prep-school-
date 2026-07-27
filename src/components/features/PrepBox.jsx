@@ -4,38 +4,7 @@ import { aiAPI } from '../../services/api';
 import { useAuth } from '../../context/useAuth';
 import './FeatureStyles.css';
 
-const getSimulatedResponse = (message, role) => {
-    const lowerMsg = message.toLowerCase();
-    
-    if (role === 'teacher') {
-        if (lowerMsg.includes('lesson') || lowerMsg.includes('plan')) {
-            return `📋 **Prep Box AI - Lesson Planner**\n\nHere is a structured, custom lesson plan outline for you:\n\n* **Grade Level**: Middle/High School\n* **Duration**: 45 Minutes\n\n### 1. Learning Objectives (5 mins)\n- Students will be able to define the core concepts and identify real-world applications.\n\n### 2. Direct Instruction (15 mins)\n- Concept breakdown using interactive visual aids and relatable analogies.\n- Active Q&A check-ins to monitor comprehension.\n\n### 3. Guided Practice (15 mins)\n- Break class into pairs/small groups.\n- Complete a hands-on activity or worksheet together with teacher oversight.\n\n### 4. Assessment & Exit Ticket (10 mins)\n- Quick 2-question quiz or student summaries to assess learning before class ends.\n\nWould you like me to populate this outline for a specific topic (e.g. Newton's laws, Photosynthesis, or Quadratic Equations)?`;
-        }
-        if (lowerMsg.includes('quiz') || lowerMsg.includes('exam') || lowerMsg.includes('question')) {
-            return `📝 **Prep Box AI - Quiz Builder**\n\nI can help you build structured and fair assessment questions. Here is a recommended quiz layout:\n\n1. **Conceptual Multiple Choice** (Assess baseline knowledge and terminology)\n2. **Short Answer Problem** (Assess critical thinking and application of principles)\n3. **Open-Ended Reflection** (Assess depth of understanding and synthesis)\n\nWhat subject and topic would you like me to generate specific quiz questions for?`;
-        }
-        return `🎓 **Prep Box AI (Teacher Assistant)**\n\nI am ready to help you with your educational and teaching tasks!\n\n* 📝 **Lesson Plans**: Send me any topic to get a structured 45-minute lesson structure.\n* 🏫 **Classroom Strategies**: Ask me how to handle student engagement or interactive exercises.\n* 📜 **Quizzes**: Ask me to draft quizzes, rubrics, or assignments on any subject.`;
-    }
 
-    // Default: Student role
-    if (lowerMsg.includes('calculus') || lowerMsg.includes('derivative') || lowerMsg.includes('integration') || lowerMsg.includes('math')) {
-        return "📚 **Prep Box AI - Math Helper**\n\nMathematics is all about patterns and problem-solving! \n\n1. **Derivatives (Calculus)**: Measures how fast a quantity changes. For instance, the derivative of position is speed.\n   - Key Rule: $d/dx(x^n) = n \\cdot x^{n-1}$\n2. **Integrals (Calculus)**: Combines small slices to find whole values (like area under a curved line).\n\nWhat specific math or calculus question can we solve step-by-step together?";
-    }
-    if (lowerMsg.includes('mitosis') || lowerMsg.includes('meiosis') || lowerMsg.includes('biology') || lowerMsg.includes('science')) {
-        return "🧬 **Prep Box AI - Science Helper**\n\nLet's break down this scientific concept clearly!\n\n* **Mitosis**: Standard cell division for growth and tissue repair. It results in **2 identical cells** with identical DNA.\n* **Meiosis**: Specialized cell division for reproduction. It results in **4 unique cells** with half the genetic material.\n\nWould you like me to detail the phases (Prophase, Metaphase, Anaphase, Telophase)?";
-    }
-    if (lowerMsg.includes('french revolution') || lowerMsg.includes('history')) {
-        return "🏰 **Prep Box AI - History Helper**\n\nThe French Revolution (1789-1799) is a vital piece of world history, sparked by social disparity and economic crisis:\n\n1. **Social Inequality**: The Estates System placed all financial tax burdens on commoners (Third Estate).\n2. **Economic Ruin**: Heavy war debts left France bankrupt.\n3. **Food Scarcity**: Severe crop failures led to widespread hunger.\n\nThis culminated in the storming of the Bastille on July 14, 1789. What specific part of this era would you like to study?";
-    }
-    if (lowerMsg.includes('kannada') || lowerMsg.includes('translate')) {
-        return "🗣️ **Prep Box AI - Language Companion**\n\nHere are useful translations in Kannada:\n* \"Hello\" -> *Namaskara* (ನಮಸ್ಕಾರ)\n* \"How are you?\" -> *Hegiddeera?* (ಹೇಗಿದ್ದೀರಾ?)\n* \"Welcome to school\" -> *Shaalege swagatha* (ಶಾಲೆಗೆ ಸ್ವಾಗತ)\n\nWhat other words or sentences would you like to translate or practice?";
-    }
-    if (lowerMsg.includes('hello') || lowerMsg === 'hi' || lowerMsg.startsWith('hi ') || lowerMsg.includes('hey')) {
-        return "👋 **Hello! I am Prep Box AI**, your interactive academic tutor.\n\nI can help you master tough concepts, prepare for exams, or tackle homework. \n\n* 🧮 Learn **Math & Science** (Calculus, Biology, Chemistry, Physics)\n* 🗺️ Create **Study Roadmaps** and revision plans\n* 🗣️ Translate **Languages**\n\nWhat topic are we studying today?";
-    }
-    
-    return `🎓 **Prep Box AI**\n\nI am your dedicated academic study tutor. \n\nI can explain complex concepts, solve homework, write study summaries, or translate phrases. \n\nFeel free to ask me any educational question or choose one of the study suggestions below!`;
-};
 
 const PrepBox = () => {
     const { user } = useAuth();
@@ -84,55 +53,92 @@ const PrepBox = () => {
                 .filter(m => m.id !== 'welcome')
                 .map(m => ({ sender: m.sender, text: m.text }));
 
-            let reply;
-            const apiKey = import.meta.env.VITE_GEMINI_API_KEY || 'AIzaSyCArRqkdK21av89mZc-Z5kBclKEydOG5i4';
-            
+            const apiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
+
+            if (!apiKey) {
+                throw new Error("Missing Gemini API Key. Please add VITE_GEMINI_API_KEY to your .env file.");
+            }
+
+            // Build content history in Google Gemini role format (user vs model)
+            const contents = [
+                ...historyToSend.map(m => ({
+                    role: m.sender === 'user' ? 'user' : 'model',
+                    parts: [{ text: m.text }]
+                })),
+                {
+                    role: 'user',
+                    parts: [{ text: query }]
+                }
+            ];
+
+            const rolePrompt = user?.role === 'teacher'
+                ? "You are Prep Box AI, a professional educational lesson builder and teacher assistant. Help draft lesson plans, worksheets, quizzes, or classroom advice. Keep explanations clean, encouraging, and clear."
+                : "You are Prep Box AI, a friendly, encouraging academic study tutor. Help the student understand complex topics step-by-step. Solve equations, explain biology/physics/chemistry concepts, translate phrases, or give study roadmaps. Keep formatting clean and readable using standard markdown.";
+
+            // Strictly target Gemini 3 series Flash models ONLY
+            let activeModel = 'gemini-3.5-flash';
             try {
-                // Build content history in Google Gemini role format (user vs model)
-                const contents = [
-                    ...historyToSend.map(m => ({
-                        role: m.sender === 'user' ? 'user' : 'model',
-                        parts: [{ text: m.text }]
-                    })),
+                const modelsRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+                if (modelsRes.ok) {
+                    const modelsData = await modelsRes.json();
+                    const availableModels = (modelsData.models || [])
+                        .filter(m => m.supportedGenerationMethods?.includes('generateContent'))
+                        .map(m => m.name.replace('models/', ''));
+
+                    // Filter ONLY Gemini 3.x Flash models (exclude 1.5, 2.0, and pro)
+                    const g3Flash = availableModels.filter(m => 
+                        (m.includes('3.') || m.includes('3-')) && 
+                        m.includes('flash') && 
+                        !m.includes('pro')
+                    );
+
+                    if (g3Flash.length > 0) {
+                        activeModel = g3Flash[0];
+                    } else {
+                        const anyG3 = availableModels.find(m => (m.includes('3.') || m.includes('3-')) && !m.includes('pro'));
+                        if (anyG3) activeModel = anyG3;
+                    }
+                }
+            } catch (listErr) {
+                console.warn("Could not list models, defaulting to gemini-3.5-flash", listErr);
+            }
+
+            const reqBody = {
+                contents: [
                     {
                         role: 'user',
-                        parts: [{ text: query }]
-                    }
-                ];
-
-                const rolePrompt = user?.role === 'teacher'
-                    ? "You are Prep Box AI, a professional educational lesson builder and teacher assistant. Help draft lesson plans, worksheets, quizzes, or classroom advice. Keep explanations clean, encouraging, and clear."
-                    : "You are Prep Box AI, a friendly, encouraging academic study tutor. Help the student understand complex topics step-by-step. Solve equations, explain biology/physics/chemistry concepts, translate phrases, or give study roadmaps. Keep formatting clean and readable using standard markdown.";
-
-                const response = await fetch(
-                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-                    {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({
-                            contents: contents,
-                            systemInstruction: {
-                                parts: [{ text: rolePrompt }]
-                            },
-                            generationConfig: {
-                                temperature: 0.7,
-                                maxOutputTokens: 1500
-                            }
-                        })
-                    }
-                );
-
-                if (!response.ok) {
-                    throw new Error('Google Gemini API request failed');
+                        parts: [{ text: `[System Context: ${rolePrompt}]` }]
+                    },
+                    ...contents
+                ],
+                generationConfig: {
+                    temperature: 0.7,
+                    maxOutputTokens: 1500
                 }
+            };
 
-                const data = await response.json();
-                reply = data.candidates?.[0]?.content?.parts?.[0]?.text || getSimulatedResponse(query, user?.role || 'student');
-            } catch (apiErr) {
-                console.warn('Google Gemini direct API failed, using client-side fallback:', apiErr);
-                reply = getSimulatedResponse(query, user?.role || 'student');
+            const response = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent?key=${apiKey}`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(reqBody)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                const apiErrorReason = data?.error?.message || response.statusText || 'API request failed';
+                throw new Error(`Gemini API Error (${response.status}): ${apiErrorReason}`);
+            }
+
+            const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+            if (!reply) {
+                throw new Error("Gemini returned an empty response.");
             }
 
             // 2. Append AI Response
@@ -145,7 +151,7 @@ const PrepBox = () => {
             setMessages(prev => [...prev, aiMsg]);
         } catch (err) {
             console.error('Chat error:', err);
-            setErrorMsg('An unexpected error occurred.');
+            setErrorMsg(err.message || 'Failed to connect to Gemini API.');
         } finally {
             setIsLoading(false);
         }

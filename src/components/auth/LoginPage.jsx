@@ -1,55 +1,84 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
-import { GraduationCap, ArrowRight, Eye, EyeOff, Zap, BookOpen, Users, Shield } from 'lucide-react';
-import cpLogo from '../../assets/cp-logo.png';
+import { GraduationCap, ArrowRight, Eye, EyeOff, Zap, BookOpen, Users, Shield, UserPlus, LogIn, UserCheck } from 'lucide-react';
 import cpLogoEmblem from '../../assets/cp-logo-emblem.png';
 import './LoginPage.css';
 
 const LoginPage = () => {
+    const [isSignUp, setIsSignUp] = useState(false);
+    const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
+    const [role, setRole] = useState('student');
+
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
 
-    const { login } = useAuth();
+    const { login, register } = useAuth();
     const navigate = useNavigate();
 
-    const handleLogin = async (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
         setLoading(true);
 
-        let role = 'student';
-        let demoEmail = email;
-        let demoPass = password || 'password';
+        if (isSignUp) {
+            if (!name.trim()) {
+                setError('Full Name is required');
+                setLoading(false);
+                return;
+            }
+            if (!email.trim() || !password) {
+                setError('Email and password are required');
+                setLoading(false);
+                return;
+            }
+            if (password !== confirmPassword) {
+                setError('Passwords do not match');
+                setLoading(false);
+                return;
+            }
 
-        if (email === '1') {
-            role = 'student';
-            demoEmail = 'student@test.com';
-            demoPass = 'password';
-        } else if (email === '2') {
-            role = 'teacher';
-            demoEmail = 'teacher@test.com';
-            demoPass = 'password';
-        } else if (email === '3') {
-            role = 'parent';
-            demoEmail = 'parent@test.com';
-            demoPass = 'password';
-        } else if (!email) {
-            demoEmail = 'student@test.com';
-        }
+            const result = await register({
+                name,
+                email,
+                password,
+                role
+            });
 
-        const loginEmail = demoEmail || 'student@test.com';
-        const loginPass = demoPass || 'password';
-
-        const result = await login(loginEmail, loginPass, role);
-
-        if (result.success) {
-            navigate('/dashboard');
+            if (result.success) {
+                navigate('/dashboard');
+            } else {
+                setError(result.error || 'Failed to create account');
+            }
         } else {
-            setError(result.error);
+            const cleanEmail = email.trim();
+            const cleanPass = password.trim();
+
+            if (cleanEmail === '1' || cleanEmail === '11') {
+                const result = await login('1', '1', 'student');
+                if (result.success) return navigate('/dashboard');
+            } else if (cleanEmail === '2' || cleanEmail === '22') {
+                const result = await login('2', '2', 'teacher');
+                if (result.success) return navigate('/dashboard');
+            } else if (cleanEmail === '3' || cleanEmail === '33') {
+                const result = await login('3', '3', 'parent');
+                if (result.success) return navigate('/dashboard');
+            } else if (!cleanEmail) {
+                const result = await login('1', '1', 'student');
+                if (result.success) return navigate('/dashboard');
+            }
+
+            const result = await login(cleanEmail, cleanPass, role);
+
+            if (result.success) {
+                navigate('/dashboard');
+            } else {
+                setError(result.error || 'Failed to sign in');
+            }
         }
         setLoading(false);
     };
@@ -97,22 +126,94 @@ const LoginPage = () => {
                         </div>
                     </div>
 
-                    {/* Right: Form */}
+                    {/* Right: Form Block with Sign In / Sign Up Toggle */}
                     <div className="login-right-block">
                         <div className="login-form-box">
-                            <h2 className="form-box-title">Sign In</h2>
-                            <p className="form-box-sub">Enter your credentials to continue</p>
 
-                            <form onSubmit={handleLogin} className="login-form">
+                            {/* Mode Toggle Tabs */}
+                            <div className="auth-tab-switch">
+                                <button
+                                    type="button"
+                                    className={`auth-tab ${!isSignUp ? 'active' : ''}`}
+                                    onClick={() => { setIsSignUp(false); setError(''); }}
+                                >
+                                    <LogIn size={15} /> SIGN IN
+                                </button>
+                                <button
+                                    type="button"
+                                    className={`auth-tab ${isSignUp ? 'active' : ''}`}
+                                    onClick={() => { setIsSignUp(true); setError(''); }}
+                                >
+                                    <UserPlus size={15} /> SIGN UP
+                                </button>
+                            </div>
+
+                            <h2 className="form-box-title">
+                                {isSignUp ? 'Create Account' : 'Sign In'}
+                            </h2>
+                            <p className="form-box-sub">
+                                {isSignUp
+                                    ? 'Join Connect & Prep school portal today'
+                                    : 'Enter your credentials to continue'}
+                            </p>
+
+                            <form onSubmit={handleSubmit} className="login-form">
+
+                                {isSignUp && (
+                                    <>
+                                        <div className="brutal-field">
+                                            <label htmlFor="reg-name">FULL NAME</label>
+                                            <input
+                                                id="reg-name"
+                                                type="text"
+                                                placeholder="e.g. Rahul Sharma"
+                                                value={name}
+                                                onChange={(e) => setName(e.target.value)}
+                                                required
+                                            />
+                                        </div>
+
+                                        <div className="brutal-field">
+                                            <label htmlFor="reg-role">ACCOUNT ROLE</label>
+                                            <div className="role-selector-grid">
+                                                <button
+                                                    type="button"
+                                                    className={`role-select-btn ${role === 'student' ? 'selected' : ''}`}
+                                                    onClick={() => setRole('student')}
+                                                >
+                                                    🎓 Student
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className={`role-select-btn ${role === 'teacher' ? 'selected' : ''}`}
+                                                    onClick={() => setRole('teacher')}
+                                                >
+                                                    👨‍🏫 Teacher
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className={`role-select-btn ${role === 'parent' ? 'selected' : ''}`}
+                                                    onClick={() => setRole('parent')}
+                                                >
+                                                    👨‍👩‍👧 Parent
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </>
+                                )}
+
                                 <div className="brutal-field">
-                                    <label htmlFor="login-email">EMAIL / QUICK LOGIN</label>
+                                    <label htmlFor="login-email">
+                                        {isSignUp ? 'EMAIL ADDRESS' : 'EMAIL / QUICK LOGIN'}
+                                    </label>
                                     <input
                                         id="login-email"
                                         type="text"
-                                        placeholder="Type 1, 2, or 3 for demo"
+                                        placeholder={isSignUp ? 'name@school.com' : 'Type 1, 2, or 3 for demo'}
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
                                         autoComplete="username"
+                                        required={isSignUp}
                                     />
                                 </div>
 
@@ -125,7 +226,8 @@ const LoginPage = () => {
                                             placeholder="••••••••"
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
-                                            autoComplete="current-password"
+                                            autoComplete={isSignUp ? "new-password" : "current-password"}
+                                            required={isSignUp}
                                         />
                                         <button
                                             type="button"
@@ -138,28 +240,45 @@ const LoginPage = () => {
                                     </div>
                                 </div>
 
+                                {isSignUp && (
+                                    <div className="brutal-field">
+                                        <label htmlFor="confirm-password">CONFIRM PASSWORD</label>
+                                        <input
+                                            id="confirm-password"
+                                            type="password"
+                                            placeholder="••••••••"
+                                            value={confirmPassword}
+                                            onChange={(e) => setConfirmPassword(e.target.value)}
+                                            autoComplete="new-password"
+                                            required
+                                        />
+                                    </div>
+                                )}
+
                                 {error && <div className="login-error">{error}</div>}
 
                                 <button type="submit" className="login-submit-btn" disabled={loading}>
                                     {loading ? (
                                         <span className="login-loading">
                                             <span className="spinner" />
-                                            Signing in...
+                                            {isSignUp ? 'Creating Account...' : 'Signing in...'}
                                         </span>
                                     ) : (
                                         <span className="login-btn-content">
-                                            ENTER <ArrowRight size={16} />
+                                            {isSignUp ? 'CREATE ACCOUNT' : 'ENTER'} <ArrowRight size={16} />
                                         </span>
                                     )}
                                 </button>
                             </form>
 
-                            <div className="login-quick-strip">
-                                <span>DEMO:</span>
-                                <kbd>1</kbd> Student
-                                <kbd>2</kbd> Teacher
-                                <kbd>3</kbd> Parent
-                            </div>
+                            {!isSignUp && (
+                                <div className="login-quick-strip">
+                                    <span>QUICK DEMO:</span>
+                                    <kbd>1</kbd> Student (User: 1 / Pass: 1)
+                                    <kbd>2</kbd> Teacher (User: 2 / Pass: 2)
+                                    <kbd>3</kbd> Parent (User: 3 / Pass: 3)
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -175,3 +294,4 @@ const LoginPage = () => {
 };
 
 export default LoginPage;
+

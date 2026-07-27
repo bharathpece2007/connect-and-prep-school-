@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { authAPI } from '../services/api';
 import { mockBackend } from '../services/mockBackend';
+import { supabase } from '../services/supabaseClient';
 
 export const AuthContext = createContext(null);
 
@@ -9,71 +10,96 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        // Check local storage for persisted session
-        const checkAuth = async () => {
+        let mounted = true;
+
+        const initAuth = async () => {
             try {
+                // Check if user session is active in Supabase
+                if (supabase) {
+                    const { data: { session } } = await supabase.auth.getSession();
+                    if (session?.user && mounted) {
+                        await fetchAndSetSupabaseProfile(session.user);
+                        setLoading(false);
+                        return;
+                    }
+                }
+
+                // Fallback to local storage for demo sessions
                 const storedUser = localStorage.getItem('cp_user');
                 const token = localStorage.getItem('cp_token');
 
-                if (storedUser && token) {
-                    // Verify token is still valid
-                    try {
-                        const userData = await authAPI.getMe();
-                        setUser(userData);
-                    } catch {
-                        // Token expired or invalid
-                        localStorage.removeItem('cp_user');
-                        localStorage.removeItem('cp_token');
-                    }
+                if (storedUser && mounted) {
+                    setUser(JSON.parse(storedUser));
                 }
             } catch (error) {
-                console.error("Failed to check auth", error);
+                console.error("Failed to check auth session", error);
             } finally {
-                setLoading(false);
+                if (mounted) setLoading(false);
             }
         };
 
-        checkAuth();
+        initAuth();
+
+        // Listen to Supabase auth state changes (sign in, sign out)
+        let authSubscription = null;
+        if (supabase) {
+            const { data } = supabase.auth.onAuthStateChange(async (event, session) => {
+                if (session?.user) {
+                    await fetchAndSetSupabaseProfile(session.user);
+                } else if (event === 'SIGNED_OUT') {
+                    setUser(null);
+                    localStorage.removeItem('cp_user');
+                    localStorage.removeItem('cp_token');
+                }
+            });
+            authSubscription = data?.subscription;
+        }
+
+        return () => {
+            mounted = false;
+            if (authSubscription) authSubscription.unsubscribe();
+        };
     }, []);
 
-    // ═══════════════════════════════════════════════════
-    // SUPABASE INTEGRATION HANDLER PROVISIONS
-    // ═══════════════════════════════════════════════════
-    // Swap this AuthProvider state to use Supabase Auth and database clients later.
-    // 
-    // To set up Supabase client:
-    //   1. Run: npm install @supabase/supabase-js
-    //   2. Create src/services/supabaseClient.js containing:
-    //      import { createClient } from '@supabase/supabase-js';
-    //      export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    //
-    // Example Supabase Auth listener:
-    //   useEffect(() => {
-    //     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-    //       if (session) {
-    //         const { data: profile } = await supabase.from('profiles').select('*').eq('id', session.user.id).single();
-    //         setUser({
-    //           id: session.user.id,
-    //           email: session.user.email,
-    //           role: profile?.role || 'student',
-    //           profile_data: profile?.profile_data || {}
-    //         });
-    //       } else {
-    //         setUser(null);
-    //       }
-    //       setLoading(false);
-    //     });
-    //     return () => subscription.unsubscribe();
-    //   }, []);
+    // Helper to fetch user profile from Supabase 'profiles' table
+    const fetchAndSetSupabaseProfile = async (supabaseUser) => {
+        let role = 'student';
+        let name = supabaseUser.user_metadata?.full_name || supabaseUser.email?.split('@')[0] || 'User';
+
+        if (supabase) {
+            try {
+                const { data: profile } = await supabase
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', supabaseUser.id)
+                    .single();
+
+                if (profile) {
+                    if (profile.role) role = profile.role;
+                    if (profile.full_name) name = profile.full_name;
+                }
+            } catch (err) {
+                console.warn("Could not fetch profile from Supabase profiles table", err);
+            }
+        }
+
+        const userData = {
+            id: supabaseUser.id,
+            name: name,
+            email: supabaseUser.email,
+            role: role,
+            profile_data: { usn: '4VV25EC001', customTabPreferences: {} }
+        };
+
+        setUser(userData);
+        localStorage.setItem('cp_user', JSON.stringify(userData));
+        localStorage.setItem('cp_token', supabaseUser.id);
+        return userData;
+    };
 
     const login = async (email, password, type) => {
-        // Simplified Login for Demo/Testing (retaining local state for dynamic views)
-        // Feel free to replace this section with:
-        //   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-        //   if (error) return { success: false, error: error.message };
-        //   return { success: true };
-        
-        if ((email === '1' || email === '11') && type === 'student') {
+        // ── Quick Demo Login Shortcuts (1, 2, 3) ──
+        if ((email === '1' || email === '11')) {
             const mockStudent = {
                 id: 'mock-student-uuid-1111-2222',
                 name: 'Demo Student',
@@ -87,7 +113,7 @@ export const AuthProvider = ({ children }) => {
             return { success: true };
         }
 
-        if ((email === '2' || email === '22') && type === 'teacher') {
+        if ((email === '2' || email === '22')) {
             const mockTeacher = {
                 id: 'mock-teacher-uuid-3333-4444',
                 name: 'Demo Teacher',
@@ -101,7 +127,7 @@ export const AuthProvider = ({ children }) => {
             return { success: true };
         }
 
-        if ((email === '3' || email === '33') && type === 'parent') {
+        if ((email === '3' || email === '33')) {
             const mockParent = {
                 id: 'mock-parent-uuid-5555-6666',
                 name: 'Demo Parent',
@@ -115,48 +141,84 @@ export const AuthProvider = ({ children }) => {
             return { success: true };
         }
 
+        // ── Real Supabase Auth Login ──
+        if (supabase) {
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+                if (error) {
+                    return { success: false, error: error.message };
+                }
+
+                if (data?.user) {
+                    await fetchAndSetSupabaseProfile(data.user);
+                    return { success: true };
+                }
+            } catch (sbError) {
+                console.warn("Supabase auth error, trying fallback", sbError);
+            }
+        }
+
+        // Fallback to Mock Backend for Demo
         try {
-            // Try Real API first (or fall back to Mock Backend)
-            const data = await authAPI.login(email, password, type);
+            const mockResult = await mockBackend.login(email, password, type || 'student');
             const userData = {
-                id: data._id,
-                name: data.name,
-                email: data.email,
-                role: data.role,
-                profile_data: { usn: data.usn || '4VV25EC032', customTabPreferences: {} }
+                id: mockResult.user.id,
+                name: mockResult.user.name,
+                email: mockResult.user.email,
+                role: mockResult.user.role,
+                profile_data: { customTabPreferences: {} }
             };
             setUser(userData);
             localStorage.setItem('cp_user', JSON.stringify(userData));
-            localStorage.setItem('cp_token', data.token);
+            localStorage.setItem('cp_token', mockResult.token);
             return { success: true };
-        } catch (error) {
-            // Fallback to Mock Backend for Demo
-            console.warn("API Login failed, using Mock Backend fallback", error.message);
-            try {
-                const mockResult = await mockBackend.login(email, password, type);
-                const userData = {
-                    id: mockResult.user.id,
-                    name: mockResult.user.name,
-                    email: mockResult.user.email,
-                    role: mockResult.user.role,
-                    profile_data: { customTabPreferences: {} }
-                };
-                setUser(userData);
-                localStorage.setItem('cp_user', JSON.stringify(userData));
-                localStorage.setItem('cp_token', mockResult.token);
-                return { success: true };
-            } catch (mockError) {
-                return { success: false, error: mockError.message };
-            }
+        } catch (mockError) {
+            return { success: false, error: mockError.message };
         }
     };
 
     const register = async (userData) => {
-        // Registering with Supabase template:
-        //   const { data, error } = await supabase.auth.signUp({ email: userData.email, password: userData.password });
-        //   if (error) return { success: false, error: error.message };
-        //   await supabase.from('profiles').insert({ id: data.user.id, role: userData.role, profile_data: {} });
-        
+        const { name, email, password, role } = userData;
+
+        if (supabase) {
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: {
+                            full_name: name,
+                            role: role || 'student'
+                        }
+                    }
+                });
+
+                if (error) {
+                    return { success: false, error: error.message };
+                }
+
+                if (data?.user) {
+                    // Save extra profile info in 'profiles' table
+                    await supabase.from('profiles').insert([{
+                        id: data.user.id,
+                        full_name: name,
+                        email: email,
+                        role: role || 'student'
+                    }]);
+
+                    await fetchAndSetSupabaseProfile(data.user);
+                    return { success: true };
+                }
+            } catch (sbErr) {
+                return { success: false, error: sbErr.message };
+            }
+        }
+
+        // Fallback registration
         try {
             const data = await authAPI.register(userData);
             setUser({
@@ -166,18 +228,20 @@ export const AuthProvider = ({ children }) => {
                 role: data.role,
                 profile_data: {}
             });
-            localStorage.setItem('cp_user', JSON.stringify(data));
-            localStorage.setItem('cp_token', data.token);
             return { success: true };
         } catch (error) {
             return { success: false, error: error.message };
         }
     };
 
-    const logout = () => {
-        // To log out from Supabase:
-        //   await supabase.auth.signOut();
-        
+    const logout = async () => {
+        if (supabase) {
+            try {
+                await supabase.auth.signOut();
+            } catch (err) {
+                console.warn("Supabase signOut error", err);
+            }
+        }
         setUser(null);
         localStorage.removeItem('cp_user');
         localStorage.removeItem('cp_token');
@@ -189,5 +253,6 @@ export const AuthProvider = ({ children }) => {
         </AuthContext.Provider>
     );
 };
+
 
 

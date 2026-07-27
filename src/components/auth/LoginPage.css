@@ -182,6 +182,79 @@
     margin: 0 0 1.5rem;
 }
 
+/* ── Auth Tab Switcher ── */
+.auth-tab-switch {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+    background: #111118;
+    padding: 4px;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+}
+
+.auth-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    color: #6C6C80;
+    font-family: var(--font-mono, 'DM Mono', monospace);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.auth-tab:hover {
+    color: #FFFFFF;
+}
+
+.auth-tab.active {
+    background: #FFD600;
+    color: #000000;
+    box-shadow: 2px 2px 0px #000000;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ── Role Selector Grid ── */
+.role-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.role-select-btn {
+    padding: 8px 4px;
+    background: #111118;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    color: #A0A0B2;
+    font-family: var(--font-mono, 'DM Mono', monospace);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.role-select-btn:hover {
+    border-color: #FFD600;
+    color: #FFFFFF;
+}
+
+.role-select-btn.selected {
+    background: rgba(255, 214, 0, 0.15);
+    border-color: #FFD600;
+    color: #FFD600;
+    font-weight: 900;
+    box-shadow: 2px 2px 0px #FFD600;
+}
+
+
 .login-form {
     display: flex;
     flex-direction: column;

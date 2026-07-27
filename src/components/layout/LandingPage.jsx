@@ -147,8 +147,7 @@ const LandingPage = () => {
                     <div className="philosophy-tag"><Zap size={14} /> OUR PHILOSOPHY</div>
                     <p className="philosophy-text">
                         We believe every student deserves access to institutional-grade intelligence.
-                        Connect & Prep eliminates the gap between <em>knowing</em> and <em>achieving</em>
-                        by pairing AI precision with peer-driven momentum — giving your academics the
+                        Connect & Prep eliminates the gap between <em>knowing</em> and <em>achieving</em> by pairing AI precision with peer-driven momentum — giving your academics the
                         lift they deserve.
                     </p>
                 </div>
